@@ -1,0 +1,3225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Grimório do Aventureiro — Ficha de D&D 5e</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@500;700&family=MedievalSharp&family=Share+Tech+Mono&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void: #16110c;
+  --leather: #241a11;
+  --parchment: #ece0c4;
+  --parchment-dim: #ddcda3;
+  --ink: #2c2114;
+  --ink-soft: #55442c;
+  --gold: #b6862c;
+  --gold-bright: #d9ab4e;
+  --blood: #7d2222;
+  --arcane: #3e5b68;
+  --rule: rgba(44,33,20,0.25);
+  --radius: 3px;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background: var(--body-bg, radial-gradient(ellipse at top, var(--leather) 0%, var(--void) 60%));
+  transition: background .3s ease;
+  color: var(--ink);
+  font-family:var(--font-body,'EB Garamond'), serif;
+  min-height:100vh;
+  padding: 28px 14px 60px;
+}
+.page{
+  max-width: 1100px;
+  margin: 0 auto;
+  background:
+    linear-gradient(180deg, var(--parchment) 0%, var(--parchment-dim) 100%);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 1px rgba(182,134,44,0.4), 0 30px 80px rgba(0,0,0,0.6);
+  overflow:hidden;
+  position: relative;
+  z-index: 1;
+}
+#pageBg{
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: repeat;
+  background-size: 160px 160px;
+  opacity: 0;
+  transition: opacity .5s ease, background-image .3s ease;
+}
+/* ---------- Header ---------- */
+.masthead{
+  background: linear-gradient(180deg, var(--leather), var(--void,#17110b));
+  padding: 26px 34px 20px;
+  border-bottom: 4px solid var(--gold);
+  position:relative;
+}
+.masthead::after{
+  content:"";
+  position:absolute; left:0; right:0; bottom:-8px; height:4px;
+  background: repeating-linear-gradient(90deg, var(--gold) 0 10px, transparent 10px 20px);
+  opacity:0.5;
+}
+.seal{
+  position:absolute; top:16px; right:28px;
+  width:64px; height:64px; border-radius:50%;
+  background: radial-gradient(circle at 35% 30%, var(--blood), #4a1414 70%);
+  border:2px solid var(--gold-bright);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-display,'Cinzel Decorative'), serif; color: var(--gold-bright);
+  font-size:11px; text-align:center; line-height:1.1; letter-spacing:0.5px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 0 8px rgba(0,0,0,0.5);
+}
+.masthead h1{
+  font-family:var(--font-display,'Cinzel Decorative'), serif;
+  color: var(--gold-bright);
+  font-size: 26px;
+  margin: 0 0 4px;
+  letter-spacing: 1px;
+}
+.masthead .sub{
+  color:var(--label-muted,#c9b98a); font-size:13px; letter-spacing:2px; text-transform:uppercase; margin-bottom:18px;
+}
+.name-row{
+  display:flex; gap:16px; flex-wrap:wrap; align-items:flex-end; margin-top:6px;
+}
+.field{ display:flex; flex-direction:column; gap:4px; }
+.field label{
+  font-family:var(--font-label,'Cinzel'), serif; font-size:11px; letter-spacing:1.5px; text-transform:uppercase;
+  color:var(--label-muted,#c9b98a);
+}
+input, select, textarea{
+  font-family:var(--font-body,'EB Garamond'), serif; font-size:16px; color: var(--ink);
+  background: var(--parchment); border:1px solid var(--rule); border-radius:var(--radius-sm,2px);
+  padding:6px 9px;
+}
+.masthead input, .masthead select{
+  background:var(--parchment-dim,#f1e7cd); min-width:140px;
+}
+#charName{ font-family:var(--font-label,'Cinzel'), serif; font-size:22px; min-width:280px; font-weight:600;}
+
+/* ---------- Save bar ---------- */
+.savebar{
+  background:var(--parchment-dim,#e4d6ac); padding:10px 34px; display:flex; gap:10px; align-items:center;
+  border-bottom:1px solid var(--rule); flex-wrap:wrap; font-size:14px;
+}
+.savebar select{ min-width:200px; }
+button.action{
+  font-family:var(--font-label,'Cinzel'), serif; font-size:12px; letter-spacing:1px; text-transform:uppercase;
+  background: var(--ink); color: var(--gold-bright); border:none; border-radius:var(--radius-sm,2px);
+  padding:8px 14px; cursor:pointer; transition:transform .08s ease, background .15s;
+}
+button.action:hover{ background:#40311a; }
+button.action:active{ transform: scale(0.97); }
+button.action.danger{ background: var(--blood); color:#f1e2c9; }
+.savebar .msg{ font-style:italic; color:var(--ink-soft); font-size:13px; min-height:1em; }
+
+/* ---------- Section shell ---------- */
+.body-grid{
+  display:grid; grid-template-columns: 1fr; gap:0;
+}
+section{ padding: 22px 34px; border-bottom:1px solid var(--rule); }
+section:last-child{ border-bottom:none; }
+h2{
+  font-family:var(--font-label,'Cinzel'), serif; font-size:15px; letter-spacing:2px; text-transform:uppercase;
+  color: var(--ink-soft); margin:0 0 16px; display:flex; align-items:center; gap:10px;
+}
+h2::after{ content:""; flex:1; height:1px; background: var(--rule); }
+
+/* ---------- Ability hex badges ---------- */
+.abilities{ display:flex; gap:18px; flex-wrap:wrap; }
+.ability{
+  width:112px; text-align:center; position:relative;
+}
+.ability .hex{
+  width:100px; height:112px;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  background: linear-gradient(180deg, var(--card,#f4ead0), #e4d3a4);
+  border: 2px solid var(--gold);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:2px; margin:0 auto;
+  box-shadow: inset 0 0 12px rgba(120,90,30,0.25);
+}
+.ability .abbr{ font-family:var(--font-label,'Cinzel'), serif; font-size:11px; letter-spacing:2px; color:var(--ink-soft); }
+.ability input.score{
+  width:52px; text-align:center; font-family:var(--font-mono,'JetBrains Mono'), monospace; font-size:20px; font-weight:700;
+  border:none; background:transparent; padding:0;
+}
+.ability .mod{
+  font-family:var(--font-mono,'JetBrains Mono'), monospace; font-size:13px; color: var(--blood); font-weight:700;
+}
+.ability .racebonus{ font-size:11px; color: var(--arcane); margin-top:4px; min-height:14px;}
+
+/* ---------- Combat strip ---------- */
+.combat{ display:flex; gap:14px; flex-wrap:wrap; }
+.stat-card{
+  background:var(--card,#f4ead0); border:1px solid var(--gold); border-radius:var(--radius-sm,2px);
+  min-width:96px; padding:10px 12px; text-align:center;
+}
+.stat-card label{ display:block; font-family:var(--font-label,'Cinzel'), serif; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:var(--ink-soft); margin-bottom:4px;}
+.stat-card input{ width:100%; text-align:center; font-family:var(--font-mono,'JetBrains Mono'), monospace; font-weight:700; font-size:18px; border:none; background:transparent; padding:2px; }
+.stat-card .readonly{ font-family:var(--font-mono,'JetBrains Mono'), monospace; font-weight:700; font-size:18px; }
+
+/* ---------- Two column ---------- */
+.two-col{ display:grid; grid-template-columns: 1fr 1fr; gap:30px; }
+@media(max-width:820px){ .two-col{ grid-template-columns:1fr; } .name-row{flex-direction:column; align-items:stretch;} .seal{display:none;} }
+
+table.rows{ width:100%; border-collapse:collapse; font-size:14.5px; }
+table.rows td{ padding:5px 4px; border-bottom:1px dotted var(--rule); vertical-align:middle; }
+table.rows td.prof{ width:22px; text-align:center; }
+table.rows td.total{ width:38px; text-align:center; font-family:var(--font-mono,'JetBrains Mono'),monospace; font-weight:700; color:var(--blood); }
+table.rows td.abbr{ width:34px; color:var(--ink-soft); font-size:12px; }
+table.rows tr.passive td{ font-weight:700; background:rgba(182,134,44,0.12); }
+input[type=checkbox]{ width:15px; height:15px; accent-color: var(--blood); }
+
+/* ---------- Traits panel ---------- */
+.traits-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.traits-grid .box{ background:var(--card,#f4ead0); border:1px solid var(--rule); border-radius:var(--radius-sm,2px); padding:14px 16px; min-height:120px;}
+.traits-grid .box h3{ font-family:var(--font-label,'Cinzel'),serif; font-size:13px; letter-spacing:1px; color:var(--gold); margin:0 0 8px; text-transform:uppercase; display:flex; align-items:center; gap:8px;}
+.title-icon{ display:inline-flex; width:20px; height:20px; }
+.title-icon svg{ width:20px; height:20px; }
+.traits-grid ul{ margin:0; padding-left:18px; font-size:14.5px; line-height:1.5;}
+.traits-grid .empty{ color:var(--ink-soft); font-style:italic; font-size:13.5px;}
+.source-tag{ margin-top:8px; font-size:10.5px; letter-spacing:0.5px; text-transform:uppercase; color: var(--arcane); font-family:var(--font-label,'Cinzel'),serif; opacity:0.85; }
+
+textarea{ width:100%; min-height:90px; resize:vertical; font-size:15px; }
+.notes-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+
+.footer-note{ text-align:center; padding:16px; font-size:12px; color:var(--label-muted-soft,#8a7a55); background:var(--leather);}
+
+/* ---------- Spell slots ---------- */
+.slot-level{
+  display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap;
+}
+.slot-level .lvl-tag{
+  font-family:var(--font-label,'Cinzel'), serif; font-size:11px; letter-spacing:1px; text-transform:uppercase;
+  color: var(--ink-soft); width:78px; flex-shrink:0;
+}
+.slot-pip{
+  width:22px; height:22px; border-radius:50%; border:2px solid var(--gold); cursor:pointer;
+  background: var(--card,#f4ead0);
+}
+.slot-pip.used{ background: var(--blood); border-color: var(--blood); }
+.slot-empty-note{ color: var(--ink-soft); font-style:italic; font-size:13.5px; }
+.spell-row input, .spell-row textarea{ width:100%; font-size:13.5px; padding:4px 6px; }
+.spell-row td{ padding:4px; vertical-align:top; }
+.spell-row input.spell-effect{ min-width:140px; }
+.btn-remove-spell{
+  background:none; border:none; color: var(--blood); cursor:pointer; font-size:16px; line-height:1;
+}
+
+/* ---------- Class emblem ---------- */
+.class-icon-badge{
+  width:38px; height:38px; border-radius:50%; flex-shrink:0;
+  background: rgba(0,0,0,0.3); border:2px solid var(--gold-bright); color: var(--gold-bright);
+  display:flex; align-items:center; justify-content:center;
+  transition: color .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.class-icon-badge svg{ width:20px; height:20px; }
+#classTraitsBox{ transition: border-color .25s ease, box-shadow .25s ease; }
+
+.race-icon-badge{
+  width:38px; height:38px; border-radius:50%; flex-shrink:0;
+  background: rgba(0,0,0,0.3); border:2px solid var(--gold-bright); color: var(--gold-bright);
+  display:flex; align-items:center; justify-content:center;
+  transition: color .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.race-icon-badge svg{ width:20px; height:20px; }
+#raceTraitsBox{ transition: border-color .25s ease, box-shadow .25s ease; }
+
+@keyframes emblemPulse{
+  0%{ transform:scale(1); }
+  45%{ transform:scale(1.22); }
+  100%{ transform:scale(1); }
+}
+.class-icon-badge.pulse, .race-icon-badge.pulse{ animation: emblemPulse .45s ease; }
+
+@keyframes traitFadeIn{
+  from{ opacity:0; transform:translateY(5px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+.box .fade-in{ animation: traitFadeIn .35s ease; }
+
+/* ---------- Portrait ---------- */
+.portrait-wrap{ align-items:center; }
+.portrait{
+  width:84px; height:84px; border-radius:50%; border:2px solid var(--gold-bright);
+  background:#1c140c; display:flex; align-items:center; justify-content:center;
+  color:var(--label-muted-soft,#8a7a55); font-size:9px; text-align:center; line-height:1.3; cursor:pointer; overflow:hidden; flex-shrink:0;
+}
+.portrait img{ width:100%; height:100%; object-fit:cover; display:block; }
+.portrait-actions{ display:flex; justify-content:center; margin-top:4px; }
+.portrait-actions button{ font-size:10px; padding:3px 6px; }
+
+/* ---------- Multiclasse ---------- */
+.multiclass-row{ display:flex; gap:16px; flex-wrap:wrap; align-items:flex-end; margin-top:12px; padding-top:12px; border-top:1px dashed var(--rule); }
+.multiclass-note{ color:var(--label-muted,#c9b98a); font-size:11.5px; font-style:italic; width:100%; }
+
+/* ---------- Vitalidade extra: inspiração / testes de morte / exaustão ---------- */
+.vitality-extra{ display:flex; gap:28px; flex-wrap:wrap; align-items:flex-start; margin-top:18px; padding-top:16px; border-top:1px dashed var(--rule); }
+.insp-box{ display:flex; align-items:center; gap:8px; }
+.insp-box input{ width:22px; height:22px; accent-color: var(--gold); }
+.insp-box label{ font-family:var(--font-label,'Cinzel'), serif; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--ink-soft); }
+.death-saves .title, .exhaustion .title, .insp-box .title{ font-family:var(--font-label,'Cinzel'), serif; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--ink-soft); margin-bottom:6px; display:block; }
+.death-saves .row{ display:flex; align-items:center; gap:8px; margin-bottom:4px; }
+.death-row-label{ font-size:12.5px; color:var(--ink-soft); width:64px; }
+.death-pip{ width:16px; height:16px; border-radius:50%; border:2px solid var(--ink-soft); cursor:pointer; background:transparent; }
+.death-pip.success.on{ background:var(--arcane); border-color:var(--arcane); }
+.death-pip.fail.on{ background:var(--blood); border-color:var(--blood); }
+.exhaustion .levels{ display:flex; gap:4px; }
+.exhaustion .lvl{ width:24px; height:24px; border-radius:var(--radius-sm,2px); border:2px solid var(--ink-soft); display:flex; align-items:center; justify-content:center; font-size:11px; cursor:pointer; color:var(--ink-soft); font-family:var(--font-mono,'JetBrains Mono'),monospace; background:transparent; }
+.exhaustion .lvl.on{ background:var(--blood); border-color:var(--blood); color:#f1e2c9; }
+
+/* ---------- Condições ---------- */
+.conditions-wrap{ margin-top:18px; padding-top:16px; border-top:1px dashed var(--rule); }
+.conditions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.cond-tag{ font-size:12px; padding:4px 11px; border:1px solid var(--rule); border-radius:12px; cursor:pointer; color:var(--ink-soft); background:var(--card,#f4ead0); user-select:none; }
+.cond-tag.on{ background:var(--blood); color:#f1e2c9; border-color:var(--blood); }
+
+/* ---------- Proficiências & Idiomas ---------- */
+.prof-grid{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; }
+@media(max-width:820px){ .prof-grid{ grid-template-columns:1fr; } }
+.prof-grid textarea{ min-height:70px; }
+
+/* ---------- Moedas ---------- */
+.currency{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px; }
+.coin{ display:flex; flex-direction:column; align-items:center; gap:4px; background:var(--card,#f4ead0); border:1px solid var(--gold); border-radius:var(--radius-sm,2px); padding:8px 6px; min-width:60px; }
+.coin label{ font-family:var(--font-label,'Cinzel'),serif; font-size:10px; letter-spacing:1px; color:var(--ink-soft); }
+.coin input{ width:52px; text-align:center; border:none; background:transparent; font-family:var(--font-mono,'JetBrains Mono'),monospace; font-weight:700; padding:2px; }
+
+/* ---------- Ataques ---------- */
+.attack-row input{ width:100%; font-size:13.5px; padding:4px 6px; }
+.attack-row td{ padding:4px; vertical-align:top; }
+.btn-remove-attack{ background:none; border:none; color: var(--blood); cursor:pointer; font-size:16px; line-height:1; }
+.atk-bonus{ cursor:pointer; }
+.atk-bonus:hover{ text-decoration:underline dotted; }
+
+/* ---------- Expertise (dobro de proficiência) ---------- */
+td.exp{ width:22px; text-align:center; }
+td.exp input{ width:13px; height:13px; accent-color: var(--arcane); }
+
+/* ---------- Rolagem de dados ---------- */
+.rollable{ cursor:pointer; }
+.rollable:hover{ text-decoration: underline dotted; text-decoration-color: var(--blood); }
+.roll-toast{
+  position:fixed; bottom:24px; right:24px; background: var(--leather); color: var(--gold-bright);
+  font-family:var(--font-label,'Cinzel'), serif; padding:14px 22px; border-radius:var(--radius-md,4px); border:1px solid var(--gold);
+  box-shadow:0 10px 30px rgba(0,0,0,0.55); z-index:999; opacity:0; transform:translateY(12px);
+  transition:opacity .25s ease, transform .25s ease; pointer-events:none; text-align:center;
+}
+.roll-toast.show{ opacity:1; transform:translateY(0); }
+.roll-toast .label{ font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--label-muted,#c9b98a); }
+.roll-toast .big{ font-family:var(--font-mono,'JetBrains Mono'), monospace; font-size:26px; font-weight:700; margin-top:2px; }
+.roll-toast .breakdown{ font-family:var(--font-body,'EB Garamond'), serif; font-size:12px; color:var(--label-muted,#c9b98a); margin-top:2px; }
+
+/* ---------- Ferramentas flutuantes (dados & aparência) ---------- */
+.tool-fabs{
+  position:fixed; left:20px; bottom:20px; z-index:998;
+  display:flex; flex-direction:column; gap:10px;
+}
+.fab{
+  width:50px; height:50px; border-radius:50%; border:2px solid var(--gold-bright);
+  background: linear-gradient(180deg, var(--leather), var(--void,#17110b)); color: var(--gold-bright);
+  font-size:22px; display:flex; align-items:center; justify-content:center; cursor:pointer;
+  box-shadow:0 6px 18px rgba(0,0,0,0.5); transition: transform .12s ease, box-shadow .15s;
+}
+.fab:hover{ transform: scale(1.08); box-shadow:0 8px 22px rgba(0,0,0,0.6); }
+.fab:active{ transform: scale(0.95); }
+
+.tool-panel{
+  position:fixed; left:78px; bottom:20px; z-index:999; width:290px; max-width:calc(100vw - 40px);
+  background: linear-gradient(180deg, var(--parchment), var(--parchment-dim));
+  border:1px solid var(--gold); border-radius:6px; box-shadow:0 14px 40px rgba(0,0,0,0.55);
+  padding:16px; display:none; max-height:75vh; overflow-y:auto;
+}
+.tool-panel.show{ display:block; }
+.tool-panel h3{
+  font-family:var(--font-label,'Cinzel'),serif; font-size:13px; letter-spacing:1.5px; text-transform:uppercase;
+  color:var(--ink-soft); margin:0 0 12px; display:flex; align-items:center; justify-content:space-between;
+}
+.tool-panel .close-x{ cursor:pointer; font-size:15px; color:var(--blood); line-height:1; padding:2px 4px; }
+@media(max-width:480px){ .tool-panel{ left:14px; right:14px; width:auto; } }
+
+.dice-row{ display:flex; gap:10px; align-items:center; margin-bottom:12px; flex-wrap:wrap; }
+.dice-row .field-inline{ display:flex; flex-direction:column; gap:3px; }
+.dice-row label{ font-family:var(--font-label,'Cinzel'),serif; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:var(--ink-soft); }
+.dice-row input[type=number]{ width:60px; text-align:center; padding:5px 6px; }
+.dice-faces{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+.die-btn{
+  font-family:var(--font-mono,'JetBrains Mono'),monospace; font-size:12.5px; font-weight:700; padding:6px 10px;
+  border:1px solid var(--gold); border-radius:3px; background:var(--card,#f4ead0); color:var(--ink); cursor:pointer;
+}
+.die-btn.active{ background: var(--ink); color: var(--gold-bright); border-color: var(--ink); }
+#btnRollDice{ width:100%; }
+.dice-result{ margin-top:14px; text-align:center; }
+.dice-result .total{ font-family:var(--font-mono,'JetBrains Mono'),monospace; font-size:32px; font-weight:700; color:var(--blood); }
+.dice-result .parts{ font-size:12px; color:var(--ink-soft); margin-top:2px; }
+.dice-history{ margin-top:12px; border-top:1px dashed var(--rule); padding-top:8px; }
+.dice-history .hist-item{ font-size:12px; color:var(--ink-soft); display:flex; justify-content:space-between; gap:8px; padding:2px 0; }
+.dice-history .hist-item b{ color:var(--ink); font-family:var(--font-mono,'JetBrains Mono'),monospace; }
+.dice-history .hist-empty{ font-size:12px; font-style:italic; color:var(--ink-soft); }
+.dice-clear{ font-size:11px; color:var(--arcane); cursor:pointer; text-decoration:underline; text-align:right; display:block; margin-top:6px; }
+
+.theme-swatches{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
+.theme-swatch{
+  border:2px solid rgba(44,33,20,0.2); border-radius:var(--radius-md,4px); padding:8px 6px; cursor:pointer; text-align:center;
+  font-family:var(--font-label,'Cinzel'),serif; font-size:10.5px; letter-spacing:0.3px; color:#3a2c18; background:rgba(255,255,255,0.25);
+}
+.theme-swatch .dots{ display:flex; justify-content:center; gap:4px; margin-bottom:5px; }
+.theme-swatch .dot{ width:14px; height:14px; border-radius:50%; border:1px solid rgba(0,0,0,0.25); }
+.theme-swatch.active{ border-color: var(--blood); background:rgba(255,255,255,0.5); }
+.theme-custom{ border-top:1px dashed var(--rule); padding-top:12px; margin-top:2px; }
+.theme-custom-title{ font-family:var(--font-label,'Cinzel'),serif; font-size:10.5px; letter-spacing:1px; text-transform:uppercase; color:var(--ink-soft); margin-bottom:8px; }
+.custom-color-row{ display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; font-size:12.5px; color:var(--ink-soft); gap:8px; }
+.custom-color-row input[type=color]{ width:38px; height:26px; padding:0; border:1px solid var(--rule); cursor:pointer; background:none; flex-shrink:0; }
+.theme-reset{ font-size:11px; color:var(--arcane); cursor:pointer; text-decoration:underline; display:block; margin-top:10px; text-align:center; }
+
+/* ---------- Balthazar, assistente de criação ---------- */
+.balthazar-button{ background:var(--arcane) !important; color:#f4ead0 !important; }
+.balthazar-button:hover{ filter:brightness(1.12); }
+.balthazar-overlay{
+  position:fixed; inset:0; z-index:1100; display:none; align-items:center; justify-content:center;
+  padding:18px; background:rgba(10,7,4,.72); backdrop-filter:blur(4px);
+}
+.balthazar-overlay.show{ display:flex; }
+.balthazar-dialog{
+  width:min(820px, 100%); max-height:min(760px, calc(100vh - 36px)); overflow:auto;
+  background:linear-gradient(145deg, var(--parchment), var(--parchment-dim)); color:var(--ink);
+  border:1px solid var(--gold-bright); border-radius:8px; box-shadow:0 28px 90px rgba(0,0,0,.68);
+}
+.balthazar-head{
+  display:flex; align-items:center; gap:14px; padding:18px 20px; color:var(--gold-bright);
+  background:linear-gradient(135deg, var(--leather), var(--void)); border-bottom:3px solid var(--gold);
+}
+.balthazar-sigil{
+  display:grid; place-items:center; flex:0 0 auto; width:42px; height:42px; border:1px solid var(--gold-bright);
+  border-radius:50%; font-family:var(--font-display,'Cinzel Decorative'),serif; font-size:20px; box-shadow:inset 0 0 12px rgba(182,134,44,.28);
+}
+.balthazar-head-copy{ min-width:0; flex:1; }
+.balthazar-head h2{ color:var(--gold-bright); margin:0; font-size:16px; }
+.balthazar-head h2::after{ display:none; }
+.balthazar-head p{ margin:3px 0 0; color:var(--label-muted,#c9b98a); font-size:13px; }
+.balthazar-close{ border:0; background:transparent; color:var(--gold-bright); font-size:24px; line-height:1; cursor:pointer; padding:4px 7px; }
+.balthazar-body{ padding:20px; }
+.balthazar-welcome{ margin:0 0 16px; padding:11px 13px; border-left:3px solid var(--arcane); background:rgba(62,91,104,.1); font-style:italic; }
+.balthazar-steps{ display:flex; gap:7px; flex-wrap:wrap; margin:0 0 18px; }
+.balthazar-step{ padding:4px 9px; border:1px solid var(--rule); border-radius:14px; color:var(--ink-soft); font-family:var(--font-label,'Cinzel'),serif; font-size:10px; letter-spacing:.7px; text-transform:uppercase; }
+.balthazar-step.active{ background:var(--ink); color:var(--gold-bright); border-color:var(--ink); }
+.balthazar-fields{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:13px 16px; }
+.balthazar-fields .field.full{ grid-column:1 / -1; }
+.balthazar-fields input, .balthazar-fields select, .balthazar-fields textarea{ width:100%; }
+.balthazar-fields textarea{ min-height:74px; }
+.balthazar-subtitle{ margin:20px 0 9px; font-family:var(--font-label,'Cinzel'),serif; font-size:11px; letter-spacing:1.2px; text-transform:uppercase; color:var(--ink-soft); }
+.balthazar-focuses{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; }
+.balthazar-focus{
+  border:1px solid var(--rule); border-radius:4px; background:var(--card,#f4ead0); color:var(--ink-soft);
+  padding:9px 8px; cursor:pointer; text-align:left; font-family:var(--font-body,'EB Garamond'),serif; font-size:13px;
+}
+.balthazar-focus b{ display:block; color:var(--ink); font-family:var(--font-label,'Cinzel'),serif; font-size:10px; letter-spacing:.6px; text-transform:uppercase; }
+.balthazar-focus.active{ border-color:var(--arcane); background:rgba(62,91,104,.14); box-shadow:inset 0 0 0 1px var(--arcane); }
+.balthazar-proposal{ margin-top:18px; padding:14px 16px; border:1px solid var(--gold); border-radius:4px; background:rgba(255,255,255,.18); }
+.balthazar-proposal h3{ margin:0 0 7px; color:var(--gold); font-family:var(--font-label,'Cinzel'),serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; }
+.balthazar-proposal p{ margin:0; line-height:1.4; }
+.balthazar-stats{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.balthazar-stat{ padding:4px 7px; border:1px solid var(--rule); background:var(--card,#f4ead0); border-radius:2px; font-family:var(--font-mono,'JetBrains Mono'),monospace; font-size:11px; font-weight:700; }
+.balthazar-actions{ display:flex; gap:10px; align-items:center; justify-content:flex-end; flex-wrap:wrap; margin-top:16px; padding-top:14px; border-top:1px dashed var(--rule); }
+.balthazar-status{ flex:1; min-width:190px; color:var(--ink-soft); font-size:12px; font-style:italic; }
+@media(max-width:600px){
+  .balthazar-fields{ grid-template-columns:1fr; }
+  .balthazar-focuses{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .balthazar-dialog{ max-height:calc(100vh - 22px); }
+  .balthazar-body{ padding:16px; }
+}
+
+/* ---------- Balthazar: abas (Criação / Guia) ---------- */
+.balthazar-tabs{ display:flex; gap:8px; margin-bottom:16px; }
+.balthazar-tab{ flex:1; border:1px solid var(--rule); border-radius:4px; background:var(--card,#f4ead0); color:var(--ink-soft);
+  padding:8px 10px; cursor:pointer; font-family:var(--font-label,'Cinzel'),serif; font-size:11px; letter-spacing:1px; text-transform:uppercase; text-align:center; }
+.balthazar-tab.active{ background:var(--ink); color:var(--gold-bright); border-color:var(--ink); }
+.balthazar-panel{ display:none; }
+.balthazar-panel.active{ display:block; }
+.balthazar-guide-intro{ margin:0 0 14px; padding:11px 13px; border-left:3px solid var(--gold); background:rgba(182,134,44,.1); font-style:italic; font-size:13.5px; }
+.balthazar-guide details{ border:1px solid var(--rule); border-radius:4px; background:var(--card,#f4ead0); margin-bottom:8px; overflow:hidden; }
+.balthazar-guide summary{ cursor:pointer; padding:10px 13px; font-family:var(--font-label,'Cinzel'),serif; font-size:12.5px; letter-spacing:.6px; color:var(--ink);
+  list-style:none; display:flex; align-items:center; gap:9px; }
+.balthazar-guide summary::-webkit-details-marker{ display:none; }
+.balthazar-guide summary::before{ content:"▸"; color:var(--gold); display:inline-block; transition:transform .15s ease; }
+.balthazar-guide details[open] summary::before{ transform:rotate(90deg); }
+.balthazar-guide details[open] summary{ border-bottom:1px dashed var(--rule); }
+.balthazar-guide .guide-content{ padding:11px 14px 14px; font-size:14px; line-height:1.55; }
+.balthazar-guide .guide-content p{ margin:0 0 8px; }
+.balthazar-guide .guide-content p:last-child{ margin-bottom:0; }
+.balthazar-guide .guide-content ul{ margin:0 0 8px; padding-left:18px; }
+.balthazar-guide .guide-content li{ margin-bottom:3px; }
+.balthazar-guide .guide-content b{ color:var(--blood); }
+
+/* ---------- Editor de imagem (recorte e zoom) ---------- */
+.imgedit-overlay{
+  position:fixed; inset:0; z-index:1250; display:none; align-items:center; justify-content:center;
+  padding:18px; background:rgba(10,7,4,.78); backdrop-filter:blur(4px);
+}
+.imgedit-overlay.show{ display:flex; }
+.imgedit-dialog{
+  width:min(400px, 100%); max-height:calc(100vh - 36px); overflow:auto;
+  background:linear-gradient(145deg, var(--parchment), var(--parchment-dim)); color:var(--ink);
+  border:1px solid var(--gold-bright); border-radius:8px; box-shadow:0 28px 90px rgba(0,0,0,.68);
+}
+.imgedit-head{
+  display:flex; align-items:center; gap:14px; padding:15px 18px; color:var(--gold-bright);
+  background:linear-gradient(135deg, var(--leather), var(--void)); border-bottom:3px solid var(--gold);
+}
+.imgedit-head h2{ color:var(--gold-bright); margin:0; font-size:15px; flex:1; }
+.imgedit-body{ padding:18px; }
+.imgedit-stage{
+  width:260px; height:260px; margin:0 auto; position:relative; touch-action:none; cursor:grab;
+  border-radius:6px; overflow:hidden; background:#0c0906;
+}
+.imgedit-stage:active{ cursor:grabbing; }
+.imgedit-stage canvas{ display:block; width:100%; height:100%; }
+.imgedit-hint{ display:block; margin-top:9px; font-size:12px; font-style:italic; color:var(--ink-soft); text-align:center; }
+.imgedit-controls{ margin-top:14px; }
+.imgedit-controls label{ font-family:var(--font-label,'Cinzel'), serif; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--ink-soft); display:block; margin-bottom:4px; }
+.imgedit-controls input[type=range]{ width:100%; accent-color: var(--gold); }
+.imgedit-actions{ display:flex; gap:10px; align-items:center; justify-content:flex-end; flex-wrap:wrap; margin-top:16px; padding-top:14px; border-top:1px dashed var(--rule); }
+
+/* ---------- Sistema de geração de atributos ---------- */
+.abilgen-panel{ margin-bottom:16px; border:1px solid var(--rule); border-radius:4px; background:rgba(255,255,255,.16); padding:14px 16px; }
+.abilgen-methods{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+.abilgen-method{ border:1px solid var(--rule); border-radius:14px; background:var(--card,#f4ead0); color:var(--ink-soft); padding:5px 12px; cursor:pointer;
+  font-family:var(--font-label,'Cinzel'),serif; font-size:11px; letter-spacing:.8px; text-transform:uppercase; }
+.abilgen-method.active{ background:var(--ink); color:var(--gold-bright); border-color:var(--ink); }
+.abilgen-hint{ margin:0 0 10px; font-size:12.5px; color:var(--ink-soft); font-style:italic; }
+.abilgen-pool{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+.abilgen-chip{ padding:4px 9px; border:1px solid var(--gold); border-radius:3px; font-family:var(--font-mono,'JetBrains Mono'),monospace; font-weight:700; font-size:13px; background:var(--card,#f4ead0); }
+.abilgen-chip.used{ opacity:.35; text-decoration:line-through; }
+.abilgen-assign-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; margin-bottom:12px; }
+.abilgen-assign-row{ display:flex; align-items:center; gap:8px; }
+.abilgen-assign-label{ font-family:var(--font-label,'Cinzel'),serif; font-size:11px; letter-spacing:1px; color:var(--ink-soft); width:34px; flex-shrink:0; }
+.abilgen-assign-select{ flex:1; padding:4px 6px; min-width:0; }
+.abilgen-budget{ font-family:var(--font-label,'Cinzel'),serif; font-size:12.5px; letter-spacing:.5px; color:var(--ink-soft); margin-bottom:10px; }
+.abilgen-budget strong{ color:var(--blood); font-size:15px; }
+.abilgen-pb-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; margin-bottom:12px; }
+.abilgen-pb-row{ display:flex; align-items:center; gap:6px; background:var(--card,#f4ead0); border:1px solid var(--rule); border-radius:4px; padding:5px 8px; }
+.abilgen-pb-btn{ width:24px; height:24px; border:1px solid var(--gold); background:var(--parchment); border-radius:50%; cursor:pointer; font-weight:700; color:var(--ink); line-height:1; padding:0; }
+.abilgen-pb-btn:disabled{ opacity:.3; cursor:not-allowed; }
+.abilgen-pb-val{ flex:1; text-align:center; font-family:var(--font-mono,'JetBrains Mono'),monospace; font-weight:700; }
+.abilgen-foot{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.abilgen-msg{ font-size:12px; font-style:italic; color:var(--arcane); }
+
+/* ---------- Mapa de Combate ---------- */
+.mapa-button{ background:var(--blood) !important; color:#f1e2c9 !important; }
+.mapa-button:hover{ filter:brightness(1.12); }
+.mapa-overlay{
+  position:fixed; inset:0; z-index:1100; display:none; align-items:center; justify-content:center;
+  padding:14px; background:rgba(10,7,4,.72); backdrop-filter:blur(4px);
+}
+.mapa-overlay.show{ display:flex; }
+.mapa-dialog{
+  width:min(1180px, 100%); max-height:min(880px, calc(100vh - 24px)); overflow:auto;
+  background:linear-gradient(145deg, var(--parchment), var(--parchment-dim)); color:var(--ink);
+  border:1px solid var(--gold-bright); border-radius:8px; box-shadow:0 28px 90px rgba(0,0,0,.68);
+}
+.mapa-head{
+  display:flex; align-items:center; gap:14px; padding:16px 20px; color:var(--gold-bright);
+  background:linear-gradient(135deg, var(--leather), var(--void)); border-bottom:3px solid var(--gold);
+  position:sticky; top:0; z-index:2;
+}
+.mapa-sigil{
+  display:grid; place-items:center; flex:0 0 auto; width:42px; height:42px; border:1px solid var(--gold-bright);
+  border-radius:50%; font-size:20px; box-shadow:inset 0 0 12px rgba(182,134,44,.28);
+}
+.mapa-head-copy{ min-width:0; flex:1; }
+.mapa-head h2{ color:var(--gold-bright); margin:0; font-size:16px; }
+.mapa-head h2::after{ display:none; }
+.mapa-head p{ margin:3px 0 0; color:var(--label-muted,#c9b98a); font-size:13px; }
+.mapa-close{ border:0; background:transparent; color:var(--gold-bright); font-size:24px; line-height:1; cursor:pointer; padding:4px 7px; }
+.mapa-body{ padding:18px 20px; display:grid; grid-template-columns: 280px 1fr; gap:18px; align-items:start; }
+@media(max-width:820px){ .mapa-body{ grid-template-columns:1fr; } }
+
+.mapa-side{ display:flex; flex-direction:column; gap:16px; }
+.mapa-block{ border:1px solid var(--gold); border-radius:6px; background:rgba(255,255,255,.18); padding:12px 13px; }
+.mapa-block-title{
+  font-family:var(--font-label,'Cinzel'),serif; font-size:11px; letter-spacing:1.2px; text-transform:uppercase;
+  color:var(--ink-soft); margin:0 0 10px; display:flex; align-items:center; justify-content:space-between; gap:6px;
+}
+.mapa-block .field{ margin-bottom:9px; }
+.mapa-block .field:last-child{ margin-bottom:0; }
+.mapa-block .field label{ display:block; margin-bottom:3px; }
+.mapa-block .field input, .mapa-block .field select{ width:100%; }
+.mapa-row{ display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+.mapa-row button{ flex:1; min-width:0; }
+.mapa-checkline{ display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--ink-soft); margin-bottom:8px; }
+.mapa-checkline:last-child{ margin-bottom:0; }
+.mapa-checkline input[type=checkbox]{ accent-color:var(--arcane); width:14px; height:14px; }
+.mapa-hint{ font-size:11px; font-style:italic; color:var(--ink-soft); margin-top:6px; line-height:1.35; }
+.mapa-msg{ font-style:italic; color:var(--ink-soft); font-size:12px; min-height:1.2em; margin-top:6px; }
+.mapa-swatch-row{ display:flex; align-items:center; gap:8px; }
+.mapa-swatch-row input[type=color]{ width:38px; height:30px; padding:0; border:1px solid var(--rule); cursor:pointer; background:none; flex-shrink:0; }
+.mapa-thumb-btn{
+  display:flex; align-items:center; justify-content:center; gap:6px; width:100%; padding:8px; cursor:pointer;
+  border:1px dashed var(--gold); border-radius:4px; background:var(--card,#f4ead0); color:var(--ink-soft); font-size:12px;
+}
+.mapa-thumb-btn:hover{ background:rgba(182,134,44,.12); }
+.mapa-thumb-preview{ width:36px; height:36px; border-radius:50%; object-fit:cover; border:1px solid var(--gold); flex-shrink:0; display:none; }
+
+.mapa-stage-wrap{ display:flex; flex-direction:column; gap:10px; min-width:0; }
+.mapa-stage{
+  position:relative; width:100%; min-height:260px; border:2px solid var(--gold); border-radius:5px; overflow:hidden;
+  background: radial-gradient(ellipse at top, var(--leather) 0%, var(--void) 80%);
+  display:flex; align-items:center; justify-content:center;
+}
+.mapa-stage img{ display:block; width:100%; height:auto; user-select:none; -webkit-user-drag:none; pointer-events:none; }
+.mapa-placeholder{ color:var(--label-muted,#c9b98a); font-size:13px; text-align:center; padding:30px; font-style:italic; max-width:280px; }
+.mapa-grid-overlay{ position:absolute; inset:0; pointer-events:none; display:none; }
+.mapa-grid-overlay.show{ display:block; }
+.mapa-tokens-layer{ position:absolute; inset:0; pointer-events:none; }
+.map-token{
+  position:absolute; border-radius:50%; border:2px solid var(--gold-bright); background:var(--blood) center/cover no-repeat;
+  transform:translate(-50%,-50%); cursor:grab; pointer-events:auto; box-shadow:0 3px 10px rgba(0,0,0,.55);
+  display:flex; align-items:flex-end; justify-content:center; touch-action:none;
+}
+.map-token:active{ cursor:grabbing; }
+.map-token.selected{ box-shadow:0 0 0 3px rgba(217,171,78,.85), 0 3px 10px rgba(0,0,0,.55); }
+.map-token .token-name{
+  position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:3px; white-space:nowrap;
+  font-family:var(--font-label,'Cinzel'),serif; font-size:10px; letter-spacing:.4px; color:var(--gold-bright);
+  background:rgba(20,14,8,.8); padding:1px 5px; border-radius:2px; pointer-events:none;
+}
+.map-token .token-hp{
+  position:absolute; bottom:-2px; left:6%; width:88%; height:5px; background:rgba(20,14,8,.75); border-radius:2px;
+  overflow:hidden; pointer-events:none;
+}
+.map-token .token-hp i{ display:block; height:100%; background:linear-gradient(90deg, #7d2222, #b6862c); }
+
+.mapa-token-list{ display:flex; flex-direction:column; gap:7px; max-height:220px; overflow-y:auto; }
+.mapa-token-item{
+  display:flex; align-items:center; gap:8px; padding:6px 7px; border:1px solid var(--rule); border-radius:4px;
+  background:rgba(255,255,255,.25); cursor:pointer; font-size:12px;
+}
+.mapa-token-item.selected{ border-color:var(--arcane); background:rgba(62,91,104,.14); }
+.mapa-token-item .swatch{ width:22px; height:22px; border-radius:50%; border:1px solid var(--gold); background:var(--blood) center/cover no-repeat; flex-shrink:0; }
+.mapa-token-item .tname{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.mapa-token-item input[type=number]{ width:38px; padding:3px 4px; font-size:11px; text-align:center; }
+.mapa-token-item .tdel{ color:var(--blood); font-weight:700; cursor:pointer; padding:2px 4px; flex-shrink:0; }
+.mapa-empty{ font-size:12px; font-style:italic; color:var(--ink-soft); }
+@media(max-width:600px){
+  .mapa-body{ padding:14px; }
+  .mapa-dialog{ max-height:calc(100vh - 14px); }
+}
+
+/* ---------- Modelos de Ficha (layout, tipografia e formato) ---------- */
+body[data-template="classico"]{
+  --font-body:Georgia,'Times New Roman',serif; --font-label:Georgia,'Times New Roman',serif;
+  --font-display:Georgia,'Times New Roman',serif; --font-mono:'Courier New',monospace;
+  --radius:0; --radius-sm:0; --radius-md:0;
+}
+body[data-template="scifi"]{
+  --font-body:'Share Tech Mono',monospace; --font-label:'Share Tech Mono',monospace;
+  --font-display:'Share Tech Mono',monospace; --font-mono:'Share Tech Mono',monospace;
+  --radius:0; --radius-sm:0; --radius-md:0;
+}
+body[data-template="minimalista"]{
+  --font-body:'Inter',sans-serif; --font-label:'Inter',sans-serif; --font-display:'Inter',sans-serif;
+  --font-mono:'JetBrains Mono',monospace; --radius:12px; --radius-sm:8px; --radius-md:10px;
+}
+body[data-template="pentagrama"]{
+  --font-display:'MedievalSharp','Cinzel Decorative',serif; --font-label:'Cinzel',serif;
+}
+body[data-template="folio"]{
+  --font-body:'EB Garamond',serif; --font-label:'Cinzel',serif; --font-display:'Cinzel Decorative',serif; --font-mono:'JetBrains Mono',monospace;
+  --radius:14px; --radius-sm:6px; --radius-md:8px;
+}
+body[data-template="vigilia"]{
+  --font-body:'Inter',sans-serif; --font-label:'Share Tech Mono',monospace; --font-display:'Cinzel',serif; --font-mono:'Share Tech Mono',monospace;
+  --radius:0; --radius-sm:0; --radius-md:0;
+}
+body[data-template="corsario"]{
+  --font-body:'EB Garamond',serif; --font-label:'Cinzel',serif; --font-display:'Cinzel Decorative',serif; --font-mono:'JetBrains Mono',monospace;
+  --radius:10px; --radius-sm:6px; --radius-md:8px;
+}
+body[data-template="vivido"]{
+  --font-body:'Inter',sans-serif; --font-label:'Inter',sans-serif; --font-display:'Inter',sans-serif; --font-mono:'JetBrains Mono',monospace;
+  --radius:14px; --radius-sm:8px; --radius-md:10px;
+}
+.template-cards{ display:flex; flex-direction:column; gap:8px; margin-bottom:16px; }
+.template-card{
+  border:2px solid rgba(44,33,20,0.2); border-radius:5px; padding:9px 10px; cursor:pointer;
+  background:rgba(255,255,255,0.25); display:flex; gap:10px; align-items:center;
+}
+.template-card.active{ border-color: var(--blood); background:rgba(255,255,255,0.5); }
+.template-card .swatch{ width:28px; height:28px; border-radius:50%; flex-shrink:0; border:1px solid rgba(0,0,0,0.25); }
+.template-card .info b{ font-family:'Cinzel',serif; font-size:12px; color:#3a2c18; display:block; }
+.template-card .info span{ font-size:11px; color:#5a4c38; line-height:1.3; display:block; margin-top:2px; }
+.panel-subhead{ font-family:'Cinzel',serif; font-size:10.5px; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink-soft); margin:16px 0 8px; padding-top:12px; border-top:1px dashed var(--rule); }
+.tool-panel h3 + .panel-subhead{ border-top:none; padding-top:0; margin-top:0; }
+
+/* Formato do selo de atributo por modelo */
+body[data-template="classico"] .ability .hex{ clip-path:none; border-radius:50%; border-width:3px; }
+body[data-template="scifi"] .ability .hex{ clip-path:none; border-radius:2px; border-width:1px; box-shadow:0 0 10px rgba(0,0,0,0.3), inset 0 0 10px rgba(0,0,0,0.4); }
+body[data-template="minimalista"] .ability .hex{ clip-path:none; border-radius:14px; border-width:1px; box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+body[data-template="pentagrama"] .ability .hex{ clip-path:none; border-radius:50%; }
+body[data-template="folio"] .ability .hex{ clip-path:none; border-radius:50%; border-width:3px; box-shadow:none; }
+body[data-template="vigilia"] .ability .hex{ clip-path:none; border-radius:50%; border-width:2px; background:var(--parchment); box-shadow:0 0 0 4px var(--void); }
+body[data-template="corsario"] .ability .hex{ clip-path:none; border-radius:10px; border-width:2px; }
+body[data-template="vivido"] .ability .hex{ clip-path:none; border-radius:50%; border-width:0; background:linear-gradient(160deg, var(--gold), var(--gold-bright)); box-shadow:0 4px 14px rgba(200,30,44,.4); }
+body[data-template="vivido"] .ability .abbr{ color:rgba(255,255,255,.85); }
+body[data-template="vivido"] .ability .hex input.score{ background:transparent; color:#fff; }
+body[data-template="vivido"] .ability .mod{ color:#fff; }
+
+/* Fundo, moldura e cantos por modelo */
+body[data-template="classico"] .page{ border-radius:0; box-shadow:0 0 0 3px var(--ink), 0 20px 50px rgba(0,0,0,0.5); }
+body[data-template="classico"] button.action, body[data-template="classico"] .stat-card, body[data-template="classico"] .coin, body[data-template="classico"] .traits-grid .box{ border-radius:0; }
+
+body[data-template="scifi"] .page{ border-radius:0; box-shadow:0 0 0 1px var(--gold-bright), 0 0 50px rgba(0,229,255,0.12), 0 20px 50px rgba(0,0,0,0.6); }
+body[data-template="scifi"] button.action, body[data-template="scifi"] .stat-card, body[data-template="scifi"] .coin, body[data-template="scifi"] .traits-grid .box, body[data-template="scifi"] input, body[data-template="scifi"] select, body[data-template="scifi"] textarea{ border-radius:0; }
+body[data-template="scifi"] h2{ text-shadow:0 0 6px rgba(0,229,255,0.5); }
+body[data-template="scifi"] .masthead{ border-bottom-color: var(--gold-bright); }
+
+body[data-template="minimalista"] .page{ box-shadow:0 1px 3px rgba(0,0,0,0.08), 0 14px 40px rgba(20,20,40,0.10); }
+body[data-template="minimalista"] .masthead{ border-bottom:1px solid var(--rule); }
+body[data-template="minimalista"] .masthead::after{ display:none; }
+body[data-template="minimalista"] .seal{ box-shadow:none; }
+body[data-template="minimalista"] button.action{ border-radius:8px; }
+body[data-template="minimalista"] .stat-card, body[data-template="minimalista"] .coin, body[data-template="minimalista"] .traits-grid .box{ border-radius:10px; box-shadow:0 1px 4px rgba(0,0,0,0.06); }
+body[data-template="minimalista"] .masthead{ background: linear-gradient(135deg, var(--gold), var(--gold-bright)); }
+body[data-template="minimalista"] .masthead h1{ color:#fff; }
+body[data-template="minimalista"] .masthead .sub, body[data-template="minimalista"] .field label{ color:rgba(255,255,255,0.88); }
+body[data-template="minimalista"] .seal{ background:rgba(255,255,255,0.16); border-color:rgba(255,255,255,0.6); color:#fff; box-shadow:none; }
+body[data-template="minimalista"] .fab{ background: linear-gradient(135deg, var(--gold), var(--gold-bright)); border-color:transparent; color:#fff; }
+body[data-template="minimalista"] .savebar{ background: var(--parchment-dim); }
+body[data-template="minimalista"] button.action{ background: var(--gold-bright); color:#fff; }
+body[data-template="minimalista"] button.action:hover{ opacity:0.9; }
+
+body[data-template="scifi"] .masthead h1{ text-shadow:0 0 8px rgba(0,229,255,0.6); }
+body[data-template="scifi"] .fab{ box-shadow:0 0 14px rgba(0,229,255,0.35); }
+
+body[data-template="pentagrama"] .page{ box-shadow:0 0 0 1px var(--arcane), 0 0 70px rgba(107,34,85,0.25), 0 30px 80px rgba(0,0,0,0.6); }
+
+/* Fólio de Campo — traços de nanquim sobre pergaminho, moldura arredondada */
+body[data-template="folio"] .page{ border-radius:14px; box-shadow:0 0 0 3px var(--ink), 0 20px 50px rgba(0,0,0,0.35); }
+body[data-template="folio"] h2{ border-bottom:2px double var(--ink); padding-bottom:6px; }
+body[data-template="folio"] h2::after{ display:none; }
+body[data-template="folio"] .masthead{ border-bottom:3px double var(--gold); }
+body[data-template="folio"] .stat-card, body[data-template="folio"] .coin, body[data-template="folio"] .traits-grid .box{ border-radius:8px; }
+
+/* Dossiê da Vigília — barras pretas sólidas, tipografia de máquina, atributos em círculo */
+body[data-template="vigilia"] .page{ border-radius:0; box-shadow:0 0 0 1px var(--ink), 0 20px 50px rgba(0,0,0,0.55); }
+body[data-template="vigilia"] h2{ background:var(--ink); color:var(--parchment); padding:8px 12px; }
+body[data-template="vigilia"] h2::after{ display:none; }
+body[data-template="vigilia"] .masthead{ border-bottom:4px solid var(--gold-bright); }
+body[data-template="vigilia"] button.action, body[data-template="vigilia"] .stat-card, body[data-template="vigilia"] .coin, body[data-template="vigilia"] .traits-grid .box, body[data-template="vigilia"] input, body[data-template="vigilia"] select, body[data-template="vigilia"] textarea{ border-radius:0; }
+
+/* Rota do Corsário — pergaminho náutico com faixas em vinho sobre cada seção */
+body[data-template="corsario"] .page{ border-radius:10px; box-shadow:0 0 0 2px var(--gold), 0 20px 50px rgba(0,0,0,0.45); }
+body[data-template="corsario"] h2{ background:var(--gold); color:var(--parchment); padding:7px 12px; border-radius:4px; }
+body[data-template="corsario"] h2::after{ display:none; }
+body[data-template="corsario"] button.action, body[data-template="corsario"] .stat-card, body[data-template="corsario"] .coin, body[data-template="corsario"] .traits-grid .box{ border-radius:8px; }
+
+/* Retrato Vívido — fundo claro, faixa de cabeçalho vermelha, foco no retrato */
+body[data-template="vivido"] .page{ box-shadow:0 1px 3px rgba(0,0,0,.08), 0 20px 50px rgba(20,20,20,.18); }
+body[data-template="vivido"] .masthead{ background:linear-gradient(135deg, var(--gold), var(--gold-bright)); border-bottom:none; }
+body[data-template="vivido"] .masthead::after{ display:none; }
+body[data-template="vivido"] .masthead h1{ color:#fff; }
+body[data-template="vivido"] .masthead .sub, body[data-template="vivido"] .field label{ color:rgba(255,255,255,0.92); }
+body[data-template="vivido"] .seal{ background:rgba(255,255,255,.18); border-color:#fff; color:#fff; box-shadow:none; }
+body[data-template="vivido"] h2{ color:var(--gold); border-bottom:3px solid var(--gold); padding-bottom:6px; }
+body[data-template="vivido"] h2::after{ display:none; }
+body[data-template="vivido"] .fab{ background:linear-gradient(135deg, var(--gold), var(--gold-bright)); border-color:transparent; color:#fff; }
+body[data-template="vivido"] button.action{ background:var(--gold); color:#fff; }
+body[data-template="vivido"] button.action:hover{ opacity:.9; }
+body[data-template="vivido"] .savebar{ background:var(--parchment-dim); }
+body[data-template="vivido"] .stat-card, body[data-template="vivido"] .coin, body[data-template="vivido"] .traits-grid .box{ border-radius:10px; box-shadow:0 1px 4px rgba(0,0,0,0.06); }
+
+/* Layout radial de atributos — Pentagrama Arcano e Dossiê da Vigília */
+.pentagram-deco{ display:none; }
+body[data-template="pentagrama"] #abilitiesBox, body[data-template="vigilia"] #abilitiesBox{
+  position:relative; min-height:400px; max-width:440px; margin:10px auto 0; display:block;
+}
+body[data-template="pentagrama"] .pentagram-deco{
+  display:block; position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none;
+}
+body[data-template="pentagrama"] .pentagram-deco polygon{ fill:none; stroke:var(--gold-bright); stroke-width:1.1; opacity:.4; }
+body[data-template="pentagrama"] .ability, body[data-template="vigilia"] .ability{ position:absolute; top:50%; left:50%; margin:0; z-index:1; width:104px; }
+body[data-template="pentagrama"] .ability:nth-of-type(1), body[data-template="vigilia"] .ability:nth-of-type(1){ transform: translate(-50%,-50%) translate(0px, -148px); }
+body[data-template="pentagrama"] .ability:nth-of-type(2), body[data-template="vigilia"] .ability:nth-of-type(2){ transform: translate(-50%,-50%) translate(141px, -46px); }
+body[data-template="pentagrama"] .ability:nth-of-type(3), body[data-template="vigilia"] .ability:nth-of-type(3){ transform: translate(-50%,-50%) translate(87px, 121px); }
+body[data-template="pentagrama"] .ability:nth-of-type(4), body[data-template="vigilia"] .ability:nth-of-type(4){ transform: translate(-50%,-50%) translate(-87px, 121px); }
+body[data-template="pentagrama"] .ability:nth-of-type(5), body[data-template="vigilia"] .ability:nth-of-type(5){ transform: translate(-50%,-50%) translate(-141px, -46px); }
+body[data-template="pentagrama"] .ability:nth-of-type(6), body[data-template="vigilia"] .ability:nth-of-type(6){ transform: translate(-50%,-50%); z-index:2; width:82px; }
+body[data-template="pentagrama"] .ability:nth-of-type(6) .hex{ width:78px; height:78px; background: radial-gradient(circle, var(--leather), var(--void)); border-color: var(--arcane); }
+body[data-template="pentagrama"] .ability:nth-of-type(6) .abbr{ color: var(--gold-bright); }
+body[data-template="vigilia"] .ability:nth-of-type(6) .hex{ width:82px; height:82px; box-shadow:0 0 0 4px var(--void), 0 0 0 6px var(--gold-bright); }
+@media(max-width:900px){
+  body[data-template="pentagrama"] #abilitiesBox, body[data-template="vigilia"] #abilitiesBox{ position:static; min-height:0; max-width:none; margin:0; display:flex; flex-wrap:wrap; gap:18px; }
+  body[data-template="pentagrama"] .ability, body[data-template="vigilia"] .ability{ position:static; transform:none !important; margin:0; width:112px; }
+  body[data-template="pentagrama"] .ability:nth-of-type(6) .hex, body[data-template="vigilia"] .ability:nth-of-type(6) .hex{ width:100px; height:112px; }
+  body[data-template="pentagrama"] .pentagram-deco{ display:none; }
+}
+
+/* ---------- Impressão ---------- */
+@media print{
+  body{ background:#fff; padding:0; }
+  #pageBg{ display:none; }
+  .savebar, .footer-note, .btn-remove-spell, .btn-remove-attack, #btnAddSpell, #btnAddAttack, .roll-toast, .tool-fabs, .tool-panel, .pentagram-deco, .balthazar-overlay, .mapa-overlay{ display:none !important; }
+  .page{ box-shadow:none; max-width:100%; }
+  section{ break-inside: avoid; }
+  #abilitiesBox{ position:static !important; min-height:0 !important; max-width:none !important; display:flex !important; flex-wrap:wrap; gap:18px; }
+  .ability{ position:static !important; transform:none !important; margin:0 !important; width:112px !important; }
+}
+</style>
+</head>
+<body data-template="grimorio">
+<div id="pageBg" aria-hidden="true"></div>
+<div class="page">
+
+  <div class="masthead">
+    <div class="seal">D20<br>d&amp;d</div>
+    <h1>Grimório do Aventureiro</h1>
+    <div class="sub">Ficha de Personagem · D&amp;D 5ª Edição</div>
+    <div class="name-row">
+      <div class="field portrait-wrap">
+        <label>Retrato</label>
+        <div class="portrait" id="portraitBox" title="Clique para adicionar uma imagem"><span id="portraitPlaceholder">sem<br>imagem</span></div>
+        <input type="file" id="portraitInput" accept="image/*" style="display:none">
+        <div class="portrait-actions"><button type="button" class="action" id="btnPortraitRemove">Remover</button></div>
+      </div>
+      <div class="field"><label>Nome do Personagem</label><input id="charName" placeholder="Ex: Aldric Corvenwood"></div>
+      <div class="field"><label>Raça</label>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <select id="race"></select>
+          <div class="race-icon-badge" id="raceIconBadge"></div>
+        </div>
+      </div>
+      <div class="field" id="variableBonusField" style="display:none;">
+        <label id="variableBonusLabel">Bônus Variável</label>
+        <div id="variableBonusSelects" style="display:flex; gap:6px;"></div>
+      </div>
+      <div class="field"><label>Classe</label>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <select id="class"></select>
+          <div class="class-icon-badge" id="classIconBadge"></div>
+        </div>
+      </div>
+      <div class="field"><label>Nível</label><input id="level" type="number" min="1" max="20" value="1" style="width:70px"></div>
+      <div class="field"><label>Antecedente</label><input id="background" placeholder="Ex: Eremita"></div>
+      <div class="field"><label>Alinhamento</label><select id="alignment">
+        <option>Leal e Bom</option><option>Neutro e Bom</option><option>Caótico e Bom</option>
+        <option>Leal e Neutro</option><option selected>Neutro</option><option>Caótico e Neutro</option>
+        <option>Leal e Mau</option><option>Neutro e Mau</option><option>Caótico e Mau</option>
+      </select></div>
+      <div class="field"><label>Jogador</label><input id="player" placeholder="Seu nome"></div>
+    </div>
+    <div class="multiclass-row">
+      <div class="field"><label>2ª Classe (multiclasse, opcional)</label><select id="class2"></select></div>
+      <div class="field"><label>Nível na 2ª Classe</label><input id="level2" type="number" min="0" max="19" value="0" style="width:70px"></div>
+      <div class="multiclass-note">Ao definir uma 2ª classe, o bônus de proficiência e o dado de vida passam a considerar o nível total, e os espaços de magia usam a regra de multiclasse (soma dos níveis de conjurador completo + metade dos de meio-conjurador). Magia de pacto do Bruxo é sempre calculada à parte.</div>
+    </div>
+  </div>
+
+  <div class="savebar">
+    <button class="action" id="btnSave">Salvar Ficha</button>
+    <select id="savedList"><option value="">— Fichas salvas —</option></select>
+    <button class="action" id="btnLoad">Carregar</button>
+    <button class="action danger" id="btnNew">Nova Ficha</button>
+    <button class="action balthazar-button" id="btnBalthazar" type="button">Consultar Balthazar</button>
+    <button class="action" id="btnPrint">Imprimir / Exportar PDF</button>
+    <span class="msg" id="saveMsg"></span>
+  </div>
+
+  <div class="body-grid">
+
+    <section>
+      <h2>Atributos</h2>
+      <div class="abilgen-panel">
+        <div class="abilgen-methods" id="abilgenMethods">
+          <button type="button" class="abilgen-method active" data-method="standard">Array Padrão</button>
+          <button type="button" class="abilgen-method" data-method="pointbuy">Comprar Pontos</button>
+          <button type="button" class="abilgen-method" data-method="roll">Rolar Dados</button>
+        </div>
+        <div class="abilgen-body" id="abilgenBody"></div>
+      </div>
+      <div class="abilities" id="abilitiesBox"></div>
+    </section>
+
+    <section>
+      <h2>Combate</h2>
+      <div class="combat">
+        <div class="stat-card"><label>Bônus de Prof.</label><div class="readonly" id="profBonus">+2</div></div>
+        <div class="stat-card"><label>Classe de Armadura</label><input id="ac" type="number" value="10"></div>
+        <div class="stat-card"><label>Iniciativa</label><div class="readonly rollable" id="initiative" title="Rolar iniciativa">+0</div></div>
+        <div class="stat-card"><label>Deslocamento</label><div class="readonly" id="speed">9m</div></div>
+        <div class="stat-card"><label>PV Máximo</label><input id="hpMax" type="number" value="10"></div>
+        <div class="stat-card"><label>PV Atual</label><input id="hpCurrent" type="number" value="10"></div>
+        <div class="stat-card"><label>PV Temp.</label><input id="hpTemp" type="number" value="0"></div>
+        <div class="stat-card"><label>Dado de Vida</label><div class="readonly" id="hitDie">—</div></div>
+        <div class="stat-card"><label>Percepção Passiva</label><div class="readonly" id="passivePerc">10</div></div>
+      </div>
+
+      <div class="vitality-extra">
+        <div class="insp-box">
+          <input type="checkbox" id="inspiration">
+          <label for="inspiration">Inspiração</label>
+        </div>
+
+        <div class="death-saves">
+          <span class="title">Testes de Morte</span>
+          <div class="row"><span class="death-row-label">Sucessos</span>
+            <div class="death-pip success" data-kind="success" data-idx="0"></div>
+            <div class="death-pip success" data-kind="success" data-idx="1"></div>
+            <div class="death-pip success" data-kind="success" data-idx="2"></div>
+          </div>
+          <div class="row"><span class="death-row-label">Falhas</span>
+            <div class="death-pip fail" data-kind="fail" data-idx="0"></div>
+            <div class="death-pip fail" data-kind="fail" data-idx="1"></div>
+            <div class="death-pip fail" data-kind="fail" data-idx="2"></div>
+          </div>
+        </div>
+
+        <div class="exhaustion">
+          <span class="title">Exaustão</span>
+          <div class="levels" id="exhaustionLevels"></div>
+        </div>
+      </div>
+
+      <div class="conditions-wrap">
+        <span class="title" style="font-family:var(--font-label,'Cinzel'),serif; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--ink-soft);">Condições Ativas</span>
+        <div class="conditions" id="conditionsBox"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="two-col">
+        <div>
+          <h2>Testes de Resistência</h2>
+          <table class="rows" id="savesTable"></table>
+        </div>
+        <div>
+          <h2>Perícias</h2>
+          <table class="rows" id="skillsTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Traços de Raça &amp; Classe</h2>
+      <div class="traits-grid">
+        <div class="box" id="raceTraitsBox"><h3 id="raceTitle">Raça</h3><div id="raceTraits"></div></div>
+        <div class="box" id="classTraitsBox"><h3 id="classTitle">Classe</h3><div id="classTraits"></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Proficiências &amp; Idiomas</h2>
+      <div class="prof-grid">
+        <div class="field"><label>Armas &amp; Armaduras</label><textarea id="profWeapons" placeholder="Ex: Armas simples e marciais, armaduras leve e média, escudos..."></textarea></div>
+        <div class="field"><label>Ferramentas &amp; Instrumentos</label><textarea id="profTools" placeholder="Ex: Ferramentas de ladrão, instrumento musical..."></textarea></div>
+        <div class="field"><label>Idiomas</label><textarea id="profLanguages" placeholder="Ex: Comum, Élfico..."></textarea></div>
+      </div>
+    </section>
+
+    <section id="spellSection">
+      <h2>Magias</h2>
+      <div class="combat" style="margin-bottom:16px;">
+        <div class="stat-card"><label>Conjuração</label><div class="readonly" id="casterType">—</div></div>
+        <div class="stat-card"><label>Habilidade</label><div class="readonly" id="castAbilityLabel">—</div></div>
+        <div class="stat-card"><label>CD de Magia</label><div class="readonly" id="spellDC">—</div></div>
+        <div class="stat-card"><label>Bônus de Ataque</label><div class="readonly rollable" id="spellAttack" title="Rolar ataque com magia">—</div></div>
+      </div>
+
+      <div id="slotsWrap"></div>
+
+      <div style="margin-top:20px;">
+        <h2 style="margin-bottom:10px;">Grimório de Magias &amp; Truques</h2>
+        <table class="rows" id="spellsTable">
+          <thead>
+            <tr style="border-bottom:1px solid var(--rule);">
+              <th style="text-align:left; font-family:var(--font-label,'Cinzel'),serif; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--ink-soft); padding:4px;">Prep.</th>
+              <th style="text-align:left; font-family:var(--font-label,'Cinzel'),serif; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--ink-soft); padding:4px;">Nome</th>
+              <th style="text-align:left; font-family:var(--font-label,'Cinzel'),serif; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--ink-soft); padding:4px; width:70px;">Nível</th>
+              <th style="text-align:left; font-family:var(--font-label,'Cinzel'),serif; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--ink-soft); padding:4px;">Escola</th>
+              <th style="text-align:left; font-family:var(--font-label,'Cinzel'),serif; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--ink-soft); padding:4px;">Tempo</th>
+              <th style="text-align:left; font-family:var(--font-label,'Cinzel'),serif; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--ink-soft); padding:4px;">Alcance</th>
+              <th style="text-align:left; font-family:var(--font-label,'Cinzel'),serif; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--ink-soft); padding:4px;">Duração</th>
+              <th style="text-align:left; font-family:var(--font-label,'Cinzel'),serif; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--ink-soft); padding:4px;">Efeito</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="spellsBody"></tbody>
+        </table>
+        <button class="action" id="btnAddSpell" style="margin-top:10px;">+ Adicionar Magia</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Moedas</h2>
+      <div class="currency">
+        <div class="coin"><label>PC</label><input id="coinCP" type="number" min="0" value="0"></div>
+        <div class="coin"><label>PP</label><input id="coinSP" type="number" min="0" value="0"></div>
+        <div class="coin"><label>PE</label><input id="coinEP" type="number" min="0" value="0"></div>
+        <div class="coin"><label>PO</label><input id="coinGP" type="number" min="0" value="0"></div>
+        <div class="coin"><label>PL</label><input id="coinPP" type="number" min="0" value="0"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Ataques &amp; Golpes</h2>
+      <table class="rows" id="attacksTable">
+        <thead>
+          <tr style="border-bottom:1px solid var(--rule);">
+            <th style="text-align:left; font-family:var(--font-label,'Cinzel'),serif; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--ink-soft); padding:4px;">Arma</th>
+            <th style="text-align:left; font-family:var(--font-label,'Cinzel'),serif; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--ink-soft); padding:4px; width:80px;">Bônus</th>
+            <th style="text-align:left; font-family:var(--font-label,'Cinzel'),serif; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--ink-soft); padding:4px;">Dano/Tipo</th>
+            <th style="text-align:left; font-family:var(--font-label,'Cinzel'),serif; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--ink-soft); padding:4px;">Propriedades</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="attacksBody"></tbody>
+      </table>
+      <button class="action" id="btnAddAttack" style="margin-top:10px;">+ Adicionar Ataque</button>
+      <div style="font-size:11.5px; color:var(--ink-soft); font-style:italic; margin-top:8px;">Clique no 🎲 ao lado do bônus pra rolar 1d20 + bônus.</div>
+    </section>
+
+    <section>
+      <h2>Equipamento &amp; Anotações</h2>
+      <div class="notes-grid">
+        <div class="field"><label>Equipamento (mochila, itens, kits...)</label><textarea id="equipment" placeholder="Ex: Armadura de couro batido, Kit de aventureiro, corda, tocha..."></textarea></div>
+        <div class="field"><label>Traços de Personalidade / Ideais / Vínculos / Defeitos</label><textarea id="personality"></textarea></div>
+        <div class="field"><label>Outras Anotações</label><textarea id="notes"></textarea></div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="footer-note">Feito para aventureiros — as fichas salvas ficam guardadas neste navegador, no seu computador. Use "Imprimir / Exportar PDF" pra ter uma cópia fora daqui.</div>
+</div>
+
+<div class="roll-toast" id="rollToast">
+  <div class="label">Rolagem</div>
+  <div class="big">0</div>
+  <div class="breakdown"></div>
+</div>
+
+<div class="tool-fabs">
+  <button class="fab" id="fabDice" title="Rolar dados" type="button">🎲</button>
+  <button class="fab" id="fabTheme" title="Personalizar aparência" type="button">🎨</button>
+  <button class="fab" id="fabMapa" title="Mapa de combate" type="button">🗺️</button>
+</div>
+
+<div class="tool-panel" id="dicePanel">
+  <h3>Rolar Dados <span class="close-x" data-close="dicePanel">✕</span></h3>
+  <div class="dice-faces" id="diceFaces"></div>
+  <div class="dice-row">
+    <div class="field-inline"><label>Quantidade</label><input type="number" id="diceCount" min="1" max="20" value="1"></div>
+    <div class="field-inline"><label>Modificador</label><input type="number" id="diceMod" value="0"></div>
+  </div>
+  <button class="action" id="btnRollDice" type="button">Rolar</button>
+  <div class="dice-result" id="diceResult" style="display:none;">
+    <div class="total" id="diceTotal">0</div>
+    <div class="parts" id="diceParts"></div>
+  </div>
+  <div class="dice-history" id="diceHistory"><span class="hist-empty">Nenhuma rolagem ainda.</span></div>
+  <span class="dice-clear" id="btnClearHistory">Limpar histórico</span>
+</div>
+
+<div class="tool-panel" id="themePanel">
+  <h3>Aparência <span class="close-x" data-close="themePanel">✕</span></h3>
+
+  <div class="panel-subhead">Modelo de Ficha</div>
+  <div class="template-cards" id="templateCards"></div>
+
+  <div class="panel-subhead">Paleta de Cores</div>
+  <div class="theme-swatches" id="themeSwatches"></div>
+
+  <div class="theme-custom">
+    <div class="theme-custom-title">Cores personalizadas (ajuste fino)</div>
+    <div class="custom-color-row"><span>Detalhe principal</span><input type="color" id="colorGold" data-var="--gold-bright"></div>
+    <div class="custom-color-row"><span>Fundo dos campos</span><input type="color" id="colorParchment" data-var="--parchment"></div>
+    <div class="custom-color-row"><span>Detalhe vermelho</span><input type="color" id="colorBlood" data-var="--blood"></div>
+    <div class="custom-color-row"><span>Detalhe secundário</span><input type="color" id="colorArcane" data-var="--arcane"></div>
+    <div class="custom-color-row"><span>Fundo do cabeçalho</span><input type="color" id="colorLeather" data-var="--leather"></div>
+  </div>
+  <span class="theme-reset" id="btnResetTheme">Restaurar tudo ao padrão</span>
+</div>
+
+<div class="balthazar-overlay" id="balthazarModal" aria-hidden="true">
+  <div class="balthazar-dialog" role="dialog" aria-modal="true" aria-labelledby="balthazarTitle">
+    <div class="balthazar-head">
+      <div class="balthazar-sigil" aria-hidden="true">B</div>
+      <div class="balthazar-head-copy">
+        <h2 id="balthazarTitle">Balthazar, Arquivista de Herois</h2>
+        <p>Um guia para transformar uma ideia em uma ficha pronta para a mesa.</p>
+      </div>
+      <button class="balthazar-close" type="button" id="btnCloseBalthazar" aria-label="Fechar Balthazar">&times;</button>
+    </div>
+    <div class="balthazar-body">
+      <div class="balthazar-tabs" id="balthazarTabs">
+        <button class="balthazar-tab active" type="button" data-tab="Create">Criar Personagem</button>
+        <button class="balthazar-tab" type="button" data-tab="Guide">Guia do Sistema</button>
+      </div>
+
+      <div class="balthazar-panel active" id="balthazarPanelCreate">
+        <p class="balthazar-welcome">&ldquo;Conte-me o que voce imagina. Eu cuidarei dos numeros, enquanto voce cuida da lenda.&rdquo;</p>
+        <div class="balthazar-steps" aria-label="Etapas da criacao">
+          <span class="balthazar-step active">1. Conceito</span>
+          <span class="balthazar-step active">2. Origem</span>
+          <span class="balthazar-step active">3. Estilo</span>
+          <span class="balthazar-step active">4. Proposta</span>
+        </div>
+        <div class="balthazar-fields">
+          <div class="field"><label for="balthazarName">Nome do personagem</label><input id="balthazarName" placeholder="Ex.: Lyra Vento-Cinzento"></div>
+          <div class="field"><label for="balthazarLevel">Nivel inicial</label><input id="balthazarLevel" type="number" min="1" max="20" value="1"></div>
+          <div class="field"><label for="balthazarRace">Raca</label><select id="balthazarRace"></select></div>
+          <div class="field"><label for="balthazarClass">Classe</label><select id="balthazarClass"></select></div>
+          <div class="field full"><label for="balthazarConcept">Ideia do personagem</label><textarea id="balthazarConcept" placeholder="Ex.: uma exploradora elfica que procura a cidade perdida de sua familia."></textarea></div>
+        </div>
+        <div class="balthazar-subtitle">Que tipo de heroi voce quer interpretar?</div>
+        <div class="balthazar-focuses" id="balthazarFocuses">
+          <button class="balthazar-focus active" type="button" data-focus="balanced"><b>Equilibrado</b>Segue a vocacao da classe.</button>
+          <button class="balthazar-focus" type="button" data-focus="strength"><b>Brutal</b>Forca e resistencia.</button>
+          <button class="balthazar-focus" type="button" data-focus="agility"><b>Agil</b>Destreza e precisao.</button>
+          <button class="balthazar-focus" type="button" data-focus="arcane"><b>Erudito</b>Intelecto e magia.</button>
+          <button class="balthazar-focus" type="button" data-focus="devotion"><b>Intuitivo</b>Sabedoria e percepcao.</button>
+          <button class="balthazar-focus" type="button" data-focus="presence"><b>Magnetico</b>Carisma e presenca.</button>
+        </div>
+        <div class="balthazar-proposal" aria-live="polite">
+          <h3>Proposta de Balthazar</h3>
+          <p id="balthazarAdvice"></p>
+          <div class="balthazar-stats" id="balthazarStats"></div>
+        </div>
+        <div class="balthazar-actions">
+          <span class="balthazar-status" id="balthazarStatus">A proposta atualiza os campos essenciais; suas anotacoes continuam intactas.</span>
+          <button class="action" type="button" id="btnBalthazarReroll">Atualizar proposta</button>
+          <button class="action balthazar-button" type="button" id="btnBalthazarApply">Aplicar a ficha</button>
+        </div>
+      </div>
+
+      <div class="balthazar-panel balthazar-guide" id="balthazarPanelGuide">
+        <p class="balthazar-guide-intro">&ldquo;Sente-se. Vou explicar como esta ficha funciona e como o sistema por tras dela se movimenta — sem pressa, um pergaminho de cada vez.&rdquo;</p>
+
+        <details open>
+          <summary>O que é D&amp;D 5ª Edição?</summary>
+          <div class="guide-content">
+            <p>Dungeons &amp; Dragons é um jogo de interpretação de papéis onde um <b>Mestre</b> narra o mundo e controla os desafios, enquanto os demais jogadores interpretam aventureiros. As regras usam dados para decidir o resultado de ações incertas: quanto maior o número tirado, melhor o desempenho.</p>
+            <p>Esta ficha guarda tudo o que define seu personagem: seus atributos, o quanto ele resiste a golpes, o que ele sabe fazer bem e o equipamento que carrega.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Atributos e modificadores</summary>
+          <div class="guide-content">
+            <p>Os seis atributos — <b>Força, Destreza, Constituição, Inteligência, Sabedoria e Carisma</b> — vão normalmente de 1 a 20 e descrevem as capacidades naturais do personagem. Cada atributo gera um <b>modificador</b>, mostrado abaixo do valor na ficha, calculado como (valor − 10) ÷ 2, arredondado para baixo.</p>
+            <ul>
+              <li>Um atributo 10 ou 11 dá modificador +0.</li>
+              <li>Um atributo 16 dá modificador +3.</li>
+              <li>Um atributo 8 dá modificador −1.</li>
+            </ul>
+            <p>Esse modificador é somado à maioria das rolagens relacionadas àquele atributo: ataques, perícias, testes de resistência e mais.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Como gerar os valores dos atributos</summary>
+          <div class="guide-content">
+            <p>Logo acima dos atributos, a ficha oferece três formas de definir esses seis valores antes de distribuí-los:</p>
+            <ul>
+              <li><b>Array Padrão</b>: usa o conjunto fixo 15, 14, 13, 12, 10, 8. É o método mais rápido e equilibrado — basta decidir qual valor vai para qual atributo.</li>
+              <li><b>Comprar Pontos</b>: você começa com todos os atributos em 8 e tem 27 pontos para investir. Valores mais altos custam progressivamente mais (por exemplo, ir de 13 para 14 custa 2 pontos, não 1). Nenhum atributo pode passar de 15 nessa etapa.</li>
+              <li><b>Rolar Dados</b>: a ficha rola 4d6 e descarta o menor resultado, seis vezes, gerando valores mais imprevisíveis (e às vezes mais altos) que os outros métodos. É a forma clássica e mais aleatória de criar um personagem.</li>
+            </ul>
+            <p>Depois de escolher os valores, clique em <b>Aplicar aos Atributos</b> para preenchê-los na ficha. Você ainda pode ajustar cada número manualmente depois, se quiser.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Bônus de proficiência e perícias</summary>
+          <div class="guide-content">
+            <p>O <b>Bônus de Proficiência</b> representa o treinamento geral do personagem e cresce com o nível (começa em +2 e chega a +6 no nível 20). Ele se soma a qualquer teste, ataque ou resistência em que o personagem seja proficiente — marcado pela caixinha ao lado de cada perícia ou resistência.</p>
+            <p>Cada <b>perícia</b> usa um atributo específico (Furtividade usa Destreza, Arcanismo usa Inteligência, etc.). O total de um teste de perícia é: modificador do atributo + bônus de proficiência (se marcado) + bônus de especialização (se marcado, dobra o bônus de proficiência).</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Classe de Armadura, Iniciativa e Pontos de Vida</summary>
+          <div class="guide-content">
+            <p>A <b>Classe de Armadura (CA)</b> indica o quão difícil é acertar seu personagem; quanto maior, melhor. A <b>Iniciativa</b> (modificador de Destreza) define a ordem de ação em combate — rola-se 1d20 + iniciativa no início de cada luta.</p>
+            <p>Os <b>Pontos de Vida (PV)</b> medem o quanto de dano o personagem aguenta antes de cair inconsciente. Ao sofrer dano, subtraia dos PV atuais; PV temporários absorvem dano primeiro e não acumulam com outros PV temporários.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Testes de resistência e condições</summary>
+          <div class="guide-content">
+            <p>Os <b>testes de resistência</b> (saving throws) usam os mesmos seis atributos para resistir a efeitos como venenos, magias e armadilhas. Cada classe é proficiente em dois deles por padrão.</p>
+            <p>O quadro de <b>condições</b> na ficha lista estados temporários (Agarrado, Enfeitiçado, Envenenado, etc.) que alteram o que o personagem pode fazer — marque-os enquanto estiverem ativos e desmarque quando passarem.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Ataques, dano e conjuração</summary>
+          <div class="guide-content">
+            <p>Cada linha de <b>ataque</b> mostra o bônus para acertar (modificador de atributo + proficiência, se aplicável) e o dado de dano da arma. Ao acertar, role o dado de dano indicado e some o modificador do atributo usado.</p>
+            <p>Personagens conjuradores ganham campos extras de <b>magia</b>: a CD de resistência de magias e o bônus de ataque com magias, calculados a partir do atributo de conjuração da classe (Inteligência, Sabedoria ou Carisma, dependendo da classe).</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Como ler a notação de dados</summary>
+          <div class="guide-content">
+            <p>D&amp;D usa dados poliédricos identificados pelo número de lados: d4, d6, d8, d10, d12 e d20. A notação <b>NdX+M</b> significa "role N dados de X lados e some M". Por exemplo, <b>2d6+3</b> é rolar dois dados de seis lados e somar 3 ao resultado.</p>
+            <p>O <b>d20</b> é o dado mais usado: quase toda ação incerta (ataques, perícias, resistências) é resolvida rolando 1d20 e somando os modificadores relevantes contra uma dificuldade ou CA alvo.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Balthazar pode ajudar em quê?</summary>
+          <div class="guide-content">
+            <p>Na aba <b>Criar Personagem</b>, descreva sua ideia, escolha raça, classe e um foco de estilo — Balthazar sugere atributos, CA, pontos de vida, perícias e um ataque inicial coerentes com a escolha, prontos para aplicar na ficha com um clique.</p>
+            <p>Você sempre pode ajustar manualmente qualquer campo depois de aplicar a proposta; nada fica travado.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="imgedit-overlay" id="imgEditModal" aria-hidden="true">
+  <div class="imgedit-dialog" role="dialog" aria-modal="true" aria-labelledby="imgEditTitle">
+    <div class="imgedit-head">
+      <h2 id="imgEditTitle">Ajustar imagem</h2>
+      <button class="balthazar-close" type="button" id="btnCloseImgEdit" aria-label="Fechar editor de imagem">&times;</button>
+    </div>
+    <div class="imgedit-body">
+      <div class="imgedit-stage" id="imgEditStage">
+        <canvas id="imgEditCanvas"></canvas>
+      </div>
+      <span class="imgedit-hint">Arraste a imagem para centralizar o personagem e use o controle abaixo para dar zoom.</span>
+      <div class="imgedit-controls">
+        <label for="imgEditZoom">Zoom</label>
+        <input type="range" id="imgEditZoom" min="100" max="400" value="100">
+      </div>
+      <div class="imgedit-actions">
+        <button class="action" type="button" id="btnImgEditCancel">Cancelar</button>
+        <button class="action balthazar-button" type="button" id="btnImgEditApply">Aplicar imagem</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mapa-overlay" id="mapaModal" aria-hidden="true">
+  <div class="mapa-dialog" role="dialog" aria-modal="true" aria-labelledby="mapaTitle">
+    <div class="mapa-head">
+      <div class="mapa-sigil" aria-hidden="true">🗺️</div>
+      <div class="mapa-head-copy">
+        <h2 id="mapaTitle">Mapa de Combate</h2>
+        <p>Monte cenários com mapa de fundo, grade e tokens dos jogadores.</p>
+      </div>
+      <button class="mapa-close" type="button" id="btnCloseMapa" aria-label="Fechar mapa de combate">&times;</button>
+    </div>
+    <div class="mapa-body">
+      <div class="mapa-side">
+
+        <div class="mapa-block">
+          <div class="mapa-block-title">Cenário</div>
+          <div class="field">
+            <label for="mapSceneName">Nome do cenário</label>
+            <input id="mapSceneName" placeholder="Ex.: Emboscada na Ponte">
+          </div>
+          <div class="field">
+            <label for="mapSavedList">Cenários salvos</label>
+            <select id="mapSavedList"><option value="">— Cenários salvos —</option></select>
+          </div>
+          <div class="mapa-row">
+            <button class="action" id="btnMapaSave" type="button">Salvar</button>
+            <button class="action" id="btnMapaLoad" type="button">Carregar</button>
+          </div>
+          <div class="mapa-row">
+            <button class="action" id="btnMapaNew" type="button">Novo</button>
+            <button class="action danger" id="btnMapaDelete" type="button">Excluir</button>
+          </div>
+          <div class="mapa-msg" id="mapaMsg"></div>
+        </div>
+
+        <div class="mapa-block">
+          <div class="mapa-block-title">Mapa de Fundo</div>
+          <label class="mapa-thumb-btn" for="mapImageInput">📷 Carregar imagem do mapa</label>
+          <input type="file" id="mapImageInput" accept="image/*" style="display:none;">
+          <div class="mapa-row">
+            <button class="action danger" id="btnMapaRemoveImage" type="button">Remover imagem</button>
+          </div>
+        </div>
+
+        <div class="mapa-block">
+          <div class="mapa-block-title">Grade</div>
+          <div class="mapa-checkline">
+            <input type="checkbox" id="gridShow" checked><label for="gridShow">Mostrar grade</label>
+          </div>
+          <div class="mapa-checkline">
+            <input type="checkbox" id="gridSnap"><label for="gridSnap">Encaixar tokens na grade</label>
+          </div>
+          <div class="field">
+            <label for="gridSize">Tamanho da célula (<span id="gridSizeVal">5</span>%)</label>
+            <input type="range" id="gridSize" min="2" max="20" step="1" value="5">
+          </div>
+        </div>
+
+        <div class="mapa-block">
+          <div class="mapa-block-title">Adicionar Token</div>
+          <div class="field">
+            <label for="tokenName">Nome</label>
+            <input id="tokenName" placeholder="Ex.: Lyra, Goblin 1...">
+          </div>
+          <div class="field">
+            <label>Foto do token (opcional)</label>
+            <div class="mapa-swatch-row">
+              <label class="mapa-thumb-btn" for="tokenImageInput" style="flex:1;">🖼️ Carregar foto</label>
+              <img id="tokenImagePreview" class="mapa-thumb-preview" alt="">
+            </div>
+            <input type="file" id="tokenImageInput" accept="image/*" style="display:none;">
+          </div>
+          <div class="mapa-swatch-row">
+            <input type="color" id="tokenColor" value="#7d2222">
+            <span style="font-size:11.5px; color:var(--ink-soft);">Cor (usada se não houver foto)</span>
+          </div>
+          <div class="field">
+            <label for="tokenSize">Tamanho (<span id="tokenSizeVal">44</span>px)</label>
+            <input type="range" id="tokenSize" min="24" max="90" step="2" value="44">
+          </div>
+          <div class="mapa-row">
+            <div class="field" style="flex:1;"><label for="tokenHpMax">PV máx.</label><input type="number" id="tokenHpMax" min="0" value="10"></div>
+          </div>
+          <div class="mapa-row">
+            <button class="action" id="btnAddToken" type="button" style="width:100%;">Adicionar ao mapa</button>
+          </div>
+          <div class="mapa-hint">Depois de adicionado, arraste o token pelo mapa para posicioná-lo.</div>
+        </div>
+
+        <div class="mapa-block">
+          <div class="mapa-block-title">Tokens no mapa</div>
+          <div class="mapa-token-list" id="mapaTokenList"><span class="mapa-empty">Nenhum token adicionado.</span></div>
+        </div>
+
+      </div>
+
+      <div class="mapa-stage-wrap">
+        <div class="mapa-stage" id="mapStage">
+          <img id="mapImageEl" alt="Mapa de combate" style="display:none;">
+          <span class="mapa-placeholder" id="mapPlaceholder">Carregue uma imagem de mapa (foto, print de VTT ou cenário desenhado) para começar. Depois adicione tokens ao lado.</span>
+          <div class="mapa-grid-overlay show" id="mapGridOverlay"></div>
+          <div class="mapa-tokens-layer" id="mapTokensLayer"></div>
+        </div>
+        <div class="mapa-hint">Arraste os tokens com o mouse ou o dedo. Clique em um token na lista ou no mapa para selecioná-lo e ajustar os PV.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const ABILITIES = [
+  {key:'str', label:'Força', abbr:'FOR'},
+  {key:'dex', label:'Destreza', abbr:'DES'},
+  {key:'con', label:'Constituição', abbr:'CON'},
+  {key:'int', label:'Inteligência', abbr:'INT'},
+  {key:'wis', label:'Sabedoria', abbr:'SAB'},
+  {key:'cha', label:'Carisma', abbr:'CAR'},
+];
+
+const CONDITIONS = ['Agarrado','Amedrontado','Atordoado','Caído','Cego','Enfeitiçado','Envenenado',
+  'Impedido','Incapacitado','Inconsciente','Invisível','Paralisado','Petrificado','Surdo'];
+
+const SKILLS = [
+  ['Acrobacia','dex'], ['Arcanismo','int'], ['Atletismo','str'], ['Atuação','cha'],
+  ['Enganação','cha'], ['Furtividade','dex'], ['História','int'], ['Intimidação','cha'],
+  ['Intuição','wis'], ['Investigação','int'], ['Lidar com Animais','wis'], ['Medicina','wis'],
+  ['Natureza','int'], ['Percepção','wis'], ['Persuasão','cha'], ['Prestidigitação','dex'],
+  ['Religião','int'], ['Sobrevivência','wis'],
+];
+
+const RACES = {
+  'Humano': {bonus:{str:1,dex:1,con:1,int:1,wis:1,cha:1}, speed:'9m', source:'Livro do Jogador',
+    traits:['Um talento extra ou ajustes de habilidade (variante)','Idiomas: comum + um à escolha','Versátil em qualquer classe']},
+  'Elfo': {bonus:{dex:2}, speed:'9m', source:'Livro do Jogador',
+    traits:['Visão no escuro (18m)','Vantagem contra ser enfeitiçado','Não precisa dormir, apenas transe de 4h','Sentidos aguçados (proficiência em Percepção)']},
+  'Anão': {bonus:{con:2}, speed:'7,5m', source:'Livro do Jogador',
+    traits:['Visão no escuro (36m)','Resistência a veneno e vantagem contra ser envenenado','Proficiência com machados e martelos','Conhecimento de pedra (dobro de proficiência em História sobre pedra)']},
+  'Halfling': {bonus:{dex:2}, speed:'7,5m', source:'Livro do Jogador',
+    traits:['Sortudo: rerrola 1s naturais em d20','Corajoso: vantagem contra amedrontar','Furtivo: pode se esconder atrás de criaturas maiores']},
+  'Draconato': {bonus:{str:2,cha:1}, speed:'9m', source:'Livro do Jogador',
+    traits:['Ancestralidade dracônica (define o tipo de sopro e resistência a dano)','Arma de sopro (ataque em área)','Resistência a dano do tipo da sua ancestralidade']},
+  'Gnomo': {bonus:{int:2}, speed:'7,5m', source:'Livro do Jogador',
+    traits:['Visão no escuro (18m)','Astúcia gnômica (vantagem em testes de INT/SAB/CAR contra magia)']},
+  'Meio-Elfo': {bonus:{cha:2}, variableBonus:2, variableExclude:['cha'], speed:'9m', source:'Livro do Jogador',
+    traits:['Visão no escuro (18m)','Vantagem contra ser enfeitiçado','Proficiência em duas perícias à escolha','+1 em duas habilidades à sua escolha (selecione ao lado, além de Carisma)']},
+  'Meio-Orc': {bonus:{str:2,con:1}, speed:'9m', source:'Livro do Jogador',
+    traits:['Visão no escuro (18m)','Resistência implacável (volta com 1 PV ao invés de cair a 0, 1x por descanso longo)','Ataques críticos causam dano extra']},
+  'Tiefling': {bonus:{cha:2,int:1}, speed:'9m', source:'Livro do Jogador',
+    traits:['Visão no escuro (18m)','Resistência a dano de fogo','Magias inatas: Taumaturgia, e mais conforme o nível']},
+
+  'Aasimar': {bonus:{cha:2}, variableBonus:1, variableExclude:['cha'], speed:'9m', source:"Mordenkainen Presents: Monstros do Multiverso",
+    traits:['Visão no escuro (18m)','Resistência a dano necrótico e radiante','Toque Curativo (cura com uma ação, 1x por descanso curto/longo)','A partir do nível 3, pode assumir forma radiante ou sombria por 1 minuto']},
+  'Firbolg': {bonus:{wis:2,str:1}, speed:'9m', source:"Volo's Guide to Monsters",
+    traits:['Camuflagem Firbolg (fica invisível ao custo de não se mover nem agir)','Fala com Bestas e Plantas (1x por descanso curto)','Poder Escondido (pode ocultar a própria magia inata)']},
+  'Goliath': {bonus:{str:2,con:1}, speed:'9m', source:"Volo's Guide to Monsters",
+    traits:['Constituição Pétrea (reduz o dano em quedas, venenos etc.)','Marca de Nascença Gigante (traço aleatório de ancestralidade gigante)','Ombros Largos (carrega mais peso sem penalidade)']},
+  'Genasi da Água': {bonus:{con:2,wis:1}, speed:'9m', source:"Elemental Evil Player's Companion",
+    traits:['Respira embaixo d\'água e tem visão no escuro (18m)','Afinidade com Água (truque Manipular Água)','Nada com deslocamento igual ao terrestre']},
+  'Genasi do Fogo': {bonus:{con:2,int:1}, speed:'9m', source:"Elemental Evil Player's Companion",
+    traits:['Resistência a dano de fogo e visão no escuro (18m)','Reação Flamejante (truque Mãos Flamejantes, e mais conforme o nível)','Pele naturalmente quente ao toque']},
+  'Genasi do Ar': {bonus:{con:2,dex:1}, speed:'9m', source:"Elemental Evil Player's Companion",
+    traits:['Resistência a dano de raio e visão no escuro (18m)','Vôo Instável (paira brevemente ao cair, a partir do nível 3)','Não sofre com altitudes elevadas']},
+  'Genasi da Terra': {bonus:{con:2,str:1}, speed:'9m', source:"Elemental Evil Player's Companion",
+    traits:['Visão no escuro (18m)','Passe pela Terra (atravessa terra e pedra brevemente, a partir do nível 3)','Passo firme: resistente a certos efeitos que restringem movimento']},
+  'Tabaxi': {bonus:{dex:2,cha:1}, speed:'9m', source:"Volo's Guide to Monsters",
+    traits:['Visão no escuro (18m)','Garras Felinas (ataque desarmado causa 1d4 cortante)','Agilidade Felina (deslocamento extra 1x por turno)']},
+  'Kenku': {bonus:{dex:2,wis:1}, speed:'9m', source:"Volo's Guide to Monsters",
+    traits:['Camuflagem Especialista (vantagem em testes de Furtividade)','Mímica Perfeita (reproduz sons e vozes já ouvidas)','Sem voz própria — se comunica imitando sons']},
+  'Lagartomem': {bonus:{con:2,wis:1}, speed:'9m', source:"Volo's Guide to Monsters",
+    traits:['Respiração aquática além da terrestre','Couraça Natural (CA base 13 + DES)','Mordida e Retalhos de Caça (armas naturais em combate)']},
+  'Orc': {bonus:{str:2,con:1}, speed:'9m', source:"Mordenkainen Presents: Monstros do Multiverso",
+    traits:['Visão no escuro (18m)','Fúria Adrenalina (ganha PV temporários ao entrar em combate, 1x por descanso longo)','Resistente e implacável em combate corpo a corpo']},
+  'Cambiante': {bonus:{}, variableBonus:2, variableExclude:[], speed:'9m', source:"Mordenkainen Presents: Monstros do Multiverso",
+    traits:['Forma Alterada (muda de aparência e voz à vontade)','Percepção Instável (vantagem para enganar ao ler emoções alheias)','+1 em duas habilidades à sua escolha (selecione ao lado)']},
+  'Owlin': {bonus:{wis:2}, variableBonus:1, variableExclude:['wis'], speed:'9m', source:'Strixhaven: A Curriculum of Chaos',
+    traits:['Visão no escuro (36m) e audição apurada','Voo (deslocamento de voo igual ao terrestre, sem armadura pesada)','Cabeça Giratória: vantagem contra ser surpreendido']},
+
+  'Feralkin (Homebrew)': {bonus:{con:2,wis:1}, speed:'9m', source:'Homebrew',
+    traits:['Sentidos Aguçados (vantagem em Percepção baseada em olfato ou audição)','Garras ou Presas Naturais (ataque desarmado causa 1d4)','Instinto de Matilha (vantagem em resistência contra medo perto de aliados)']},
+  'Runeforjado (Homebrew)': {bonus:{int:2,con:1}, speed:'9m', source:'Homebrew',
+    traits:['Marca Rúnica (uma runa gravada na pele concede um truque à escolha)','Resistência a um tipo de dano ligado à sua runa (defina com o mestre)','Não precisa respirar por até 1 hora']},
+};
+
+const CLASSES = {
+  'Bárbaro': {hitDie:'d12', primary:'Força', saves:['str','con'], skills:4, caster:'none', source:'Livro do Jogador',
+    traits:['Fúria: dano bônus e resistência a dano físico',"Defesa sem Armadura (CA = 10+DEX+CON)",'Ataque descuidado disponível']},
+  'Bardo': {hitDie:'d8', primary:'Carisma', saves:['dex','cha'], skills:6, caster:'full', castAbility:'cha', source:'Livro do Jogador',
+    traits:['Inspiração de Bardo (dado de inspiração para aliados)','Conjuração (Carisma)','Aprendiz de Tudo (metade de proficiência em testes sem proficiência)']},
+  'Bruxo': {hitDie:'d8', primary:'Carisma', saves:['wis','cha'], skills:4, caster:'pact', castAbility:'cha', source:'Livro do Jogador',
+    traits:['Patrono Sobrenatural (fonte do seu pacto)','Magia de Pacto (espaços de magia recarregam em descanso curto)','Invocações Místicas']},
+  'Clérigo': {hitDie:'d8', primary:'Sabedoria', saves:['wis','cha'], skills:4, caster:'full', castAbility:'wis', source:'Livro do Jogador',
+    traits:['Domínio Divino (concede magias e traços extras)','Conjuração (Sabedoria)','Canalizar Divindade']},
+  'Druida': {hitDie:'d8', primary:'Sabedoria', saves:['int','wis'], skills:4, caster:'full', castAbility:'wis', source:'Livro do Jogador',
+    traits:['Druídico (linguagem secreta)','Conjuração (Sabedoria)','Forma Selvagem a partir do nível 2']},
+  'Feiticeiro': {hitDie:'d6', primary:'Carisma', saves:['con','cha'], skills:4, caster:'full', castAbility:'cha', source:'Livro do Jogador',
+    traits:['Origem Mágica (fonte do seu poder inato)','Conjuração (Carisma)','Pontos de Feitiçaria a partir do nível 2']},
+  'Guerreiro': {hitDie:'d10', primary:'Força ou Destreza', saves:['str','con'], skills:4, caster:'none', source:'Livro do Jogador',
+    traits:['Estilo de Combate','Retomar Fôlego (recupera PV como ação bônus)','Ataque Extra a partir do nível 5']},
+  'Ladino': {hitDie:'d8', primary:'Destreza', saves:['dex','int'], skills:8, caster:'none', source:'Livro do Jogador',
+    traits:['Ataque Furtivo (dano extra)','Especialização (dobro de proficiência em 2 perícias)','Ação Ardilosa (Dash/Disengage/Hide como ação bônus)']},
+  'Mago': {hitDie:'d6', primary:'Inteligência', saves:['int','wis'], skills:4, caster:'full', castAbility:'int', source:'Livro do Jogador',
+    traits:['Livro de Magias','Conjuração (Inteligência)','Recuperação Arcana']},
+  'Monge': {hitDie:'d8', primary:'Destreza', saves:['str','dex'], skills:4, caster:'none', source:'Livro do Jogador',
+    traits:['Artes Marciais (dano desarmado escala com nível)','Defesa sem Armadura (CA = 10+DEX+SAB)','Pontos de Ki a partir do nível 2']},
+  'Paladino': {hitDie:'d10', primary:'Força ou Carisma', saves:['wis','cha'], skills:4, caster:'half', castAbility:'cha', source:'Livro do Jogador',
+    traits:['Sentido Divino','Cura pelas Mãos','Juramento Sagrado a partir do nível 3']},
+  'Patrulheiro': {hitDie:'d10', primary:'Destreza ou Sabedoria', saves:['str','dex'], skills:6, caster:'half', castAbility:'wis', source:'Livro do Jogador',
+    traits:['Inimigo Favorito','Explorador Nato','Conjuração (Sabedoria) a partir do nível 2']},
+
+  'Artífice': {hitDie:'d8', primary:'Inteligência', saves:['con','int'], skills:2, caster:'artificer', castAbility:'int', source:"Tasha's Cauldron of Everything",
+    traits:['Magia com Ferramentas (conjura usando ferramentas de artesão como foco)','Infusões Mágicas (cria itens mágicos temporários a partir do nível 2)','Conserto Mecânico (truque que repara objetos ou cura de leve)','Progressão de conjuração própria (mais lenta que um conjurador completo)']},
+  'Caçador de Sangue': {hitDie:'d10', primary:'Força ou Destreza', saves:['dex','int'], skills:2, caster:'none', source:'Homebrew (Matt Mercer / Critical Role)',
+    traits:['Rito Carmesim (imbui a arma com magia de sangue às custas de PV próprio)','Arte Hemomante (poderes alimentados pelo próprio sangue, ex: Sentir Sangue)','Ordem da Consagração escolhida no nível 3 (algumas concedem conjuração própria)','Resistente a ser enfeitiçado e amedrontado']},
+  'Arauto Rúnico': {hitDie:'d10', primary:'Constituição', saves:['con','wis'], skills:3, caster:'none', source:'Homebrew',
+    traits:['Runas de Batalha (grava runas temporárias em armas ou armaduras aliadas)','Escudo Rúnico (reação que reduz dano recebido por um aliado próximo)','Ressonância Rúnica (runas gastas recarregam em descanso curto)']},
+};
+
+// Tabela de espaços de magia por nível de personagem (conjuradores completos: Bardo, Clérigo, Druida, Feiticeiro, Mago)
+const FULL_SLOTS = {
+  1:[2,0,0,0,0,0,0,0,0], 2:[3,0,0,0,0,0,0,0,0], 3:[4,2,0,0,0,0,0,0,0], 4:[4,3,0,0,0,0,0,0,0],
+  5:[4,3,2,0,0,0,0,0,0], 6:[4,3,3,0,0,0,0,0,0], 7:[4,3,3,1,0,0,0,0,0], 8:[4,3,3,2,0,0,0,0,0],
+  9:[4,3,3,3,1,0,0,0,0], 10:[4,3,3,3,2,0,0,0,0], 11:[4,3,3,3,2,1,0,0,0], 12:[4,3,3,3,2,1,0,0,0],
+  13:[4,3,3,3,2,1,1,0,0], 14:[4,3,3,3,2,1,1,0,0], 15:[4,3,3,3,2,1,1,1,0], 16:[4,3,3,3,2,1,1,1,0],
+  17:[4,3,3,3,2,1,1,1,1], 18:[4,3,3,3,3,1,1,1,1], 19:[4,3,3,3,3,2,1,1,1], 20:[4,3,3,3,3,2,2,1,1],
+};
+// Meio-conjuradores (Paladino, Patrulheiro) — só até magias de nível 5
+const HALF_SLOTS = {
+  1:[0,0,0,0,0], 2:[2,0,0,0,0], 3:[3,0,0,0,0], 4:[3,0,0,0,0], 5:[4,2,0,0,0], 6:[4,2,0,0,0],
+  7:[4,3,0,0,0], 8:[4,3,0,0,0], 9:[4,3,2,0,0], 10:[4,3,2,0,0], 11:[4,3,3,0,0], 12:[4,3,3,0,0],
+  13:[4,3,3,1,0], 14:[4,3,3,1,0], 15:[4,3,3,2,0], 16:[4,3,3,2,0], 17:[4,3,3,3,1], 18:[4,3,3,3,1],
+  19:[4,3,3,3,2], 20:[4,3,3,3,2],
+};
+// Magia de Pacto do Bruxo: {espaços, nível do espaço}
+const PACT_SLOTS = {
+  1:{n:1,lvl:1}, 2:{n:2,lvl:1}, 3:{n:2,lvl:2}, 4:{n:2,lvl:2}, 5:{n:2,lvl:3}, 6:{n:2,lvl:3},
+  7:{n:2,lvl:4}, 8:{n:2,lvl:4}, 9:{n:2,lvl:5}, 10:{n:2,lvl:5}, 11:{n:3,lvl:5}, 12:{n:3,lvl:5},
+  13:{n:3,lvl:5}, 14:{n:3,lvl:5}, 15:{n:3,lvl:5}, 16:{n:3,lvl:5}, 17:{n:4,lvl:5}, 18:{n:4,lvl:5},
+  19:{n:4,lvl:5}, 20:{n:4,lvl:5},
+};
+// Artífice: progressão própria (só até magias de nível 5, começa a conjurar já no nível 1)
+const ARTIFICER_SLOTS = {
+  1:[2,0,0,0,0], 2:[2,0,0,0,0], 3:[3,0,0,0,0], 4:[3,0,0,0,0], 5:[4,2,0,0,0], 6:[4,2,0,0,0],
+  7:[4,3,0,0,0], 8:[4,3,0,0,0], 9:[4,3,2,0,0], 10:[4,3,2,0,0], 11:[4,3,3,0,0], 12:[4,3,3,0,0],
+  13:[4,3,3,1,0], 14:[4,3,3,1,0], 15:[4,3,3,2,0], 16:[4,3,3,2,0], 17:[4,3,3,2,1], 18:[4,3,3,3,1],
+  19:[4,3,3,3,2], 20:[4,3,3,3,2],
+};
+let spellCounter = 0;
+
+// Ícones e cores temáticas por classe (SVG simples, traço único)
+const CLASS_THEME = {
+  'Bárbaro': {color:'#8a3324', icon:'<path d="M12 2 L12 22"/><path d="M12 4 C8 4 6 7 7 10 C9 9 11 8 12 8 Z"/>'},
+  'Bardo': {color:'#7a4a6b', icon:'<path d="M6 4 C4 8 4 14 7 18"/><path d="M18 4 C20 8 20 14 17 18"/><line x1="7" y1="4" x2="7" y2="18"/><line x1="17" y1="4" x2="17" y2="18"/><line x1="9" y1="10" x2="15" y2="10"/>'},
+  'Bruxo': {color:'#4a2f6b', icon:'<path d="M2 12 C5 6 19 6 22 12 C19 18 5 18 2 12 Z"/><circle cx="12" cy="12" r="2.6"/>'},
+  'Clérigo': {color:'#c9a227', icon:'<path d="M12 2 L20 5 V11 C20 16 16.5 20 12 22 C7.5 20 4 16 4 11 V5 Z"/><circle cx="12" cy="11" r="3"/><line x1="12" y1="7" x2="12" y2="8.4"/>'},
+  'Druida': {color:'#4f7a3d', icon:'<circle cx="12" cy="8" r="6"/><rect x="10.6" y="13" width="2.8" height="8" rx="1"/>'},
+  'Feiticeiro': {color:'#b5541f', icon:'<path d="M12 2 C9 6 6 9 6 13 A6 6 0 0 0 18 13 C18 9 15 6 12 2 Z"/>'},
+  'Guerreiro': {color:'#6b6b6b', icon:'<line x1="6" y1="18" x2="18" y2="6"/><line x1="13" y1="5" x2="19" y2="11"/><line x1="4" y1="20" x2="7" y2="17"/>'},
+  'Ladino': {color:'#4a3350', icon:'<line x1="12" y1="2" x2="12" y2="14"/><path d="M9 2 L15 2 L12 8 Z"/><line x1="8" y1="15" x2="16" y2="15"/><line x1="12" y1="15" x2="12" y2="22"/>'},
+  'Mago': {color:'#3e5b68', icon:'<path d="M12 5 C9 3 5 3 3 4 V18 C5 17 9 17 12 19 C15 17 19 17 21 18 V4 C19 3 15 3 12 5 Z"/><line x1="12" y1="5" x2="12" y2="19"/>'},
+  'Monge': {color:'#5b7a86', icon:'<path d="M12 20 C8 20 5 17 5 13 C7 15 9 16 12 16 C15 16 17 15 19 13 C19 17 16 20 12 20 Z"/><path d="M12 16 C12 12 10 9 7 7"/><path d="M12 16 C12 12 14 9 17 7"/><line x1="12" y1="16" x2="12" y2="4"/>'},
+  'Paladino': {color:'#c9932e', icon:'<path d="M12 2 L20 5 V11 C20 16 16.5 20 12 22 C7.5 20 4 16 4 11 V5 Z"/><line x1="8" y1="8" x2="16" y2="16"/><line x1="16" y1="8" x2="8" y2="16"/>'},
+  'Patrulheiro': {color:'#5a6b3d', icon:'<path d="M6 3 C10 8 10 16 6 21"/><line x1="6" y1="3" x2="6" y2="21"/><line x1="3" y1="12" x2="19" y2="12"/><path d="M15 9 L19 12 L15 15"/>'},
+  'Artífice': {color:'#9c7a2e', icon:'<path d="M12 3 L19 7 V17 L12 21 L5 17 V7 Z"/><circle cx="12" cy="12" r="3"/>'},
+  'Caçador de Sangue': {color:'#8a1c1c', icon:'<path d="M12 3 C12 3 6 11 6 15 A6 6 0 0 0 18 15 C18 11 12 3 12 3 Z"/><line x1="9" y1="15" x2="15" y2="15"/>'},
+  'Arauto Rúnico': {color:'#4a5a7a', icon:'<rect x="7" y="4" width="10" height="16" rx="1"/><line x1="10" y1="8" x2="14" y2="12"/><line x1="14" y1="8" x2="10" y2="12"/><line x1="9" y1="16" x2="15" y2="16"/>'},
+};
+
+function svgIcon(inner){
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+}
+
+let lastClassTheme = null, lastRaceTheme = null;
+
+function pulse(elm){
+  elm.classList.remove('pulse');
+  void elm.offsetWidth; // força o navegador a "esquecer" a animação anterior
+  elm.classList.add('pulse');
+}
+
+function fadeIn(elm){
+  elm.classList.remove('fade-in');
+  void elm.offsetWidth;
+  elm.classList.add('fade-in');
+}
+
+function applyClassTheme(className){
+  const theme = CLASS_THEME[className];
+  const badge = el('classIconBadge');
+  const box = el('classTraitsBox');
+  const title = el('classTitle');
+  const bg = el('pageBg');
+  if (theme){
+    badge.style.color = theme.color;
+    badge.style.borderColor = theme.color;
+    badge.style.background = theme.color + '22';
+    badge.innerHTML = svgIcon(theme.icon);
+    box.style.borderColor = theme.color;
+    box.style.boxShadow = `inset 0 0 14px ${theme.color}33`;
+    title.innerHTML = `<span class="title-icon" style="color:${theme.color}">${svgIcon(theme.icon)}</span> ${className}`;
+
+    // Padrão de fundo temático (gerado, não é foto — evita travar carregando imagem externa)
+    const patternSvg = `<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'>`
+      + `<g transform='translate(18,18) scale(2.3)' stroke='${theme.color}' stroke-width='1.3' fill='none' stroke-linecap='round' stroke-linejoin='round'>${theme.icon}</g>`
+      + `</svg>`;
+    const uri = 'data:image/svg+xml,' + encodeURIComponent(patternSvg);
+    bg.style.backgroundImage = `url("${uri}")`;
+    bg.style.opacity = '0.42';
+    document.body.style.background = `radial-gradient(ellipse at top, ${theme.color}66 0%, var(--void) 70%)`;
+  } else {
+    badge.style.color = ''; badge.style.borderColor = ''; badge.style.background=''; badge.innerHTML = '';
+    box.style.borderColor = ''; box.style.boxShadow = '';
+    title.textContent = className || 'Classe';
+    bg.style.opacity = '0';
+    document.body.style.background = '';
+  }
+  if (className !== lastClassTheme){
+    pulse(badge);
+    fadeIn(box);
+    lastClassTheme = className;
+  }
+}
+
+// Ícones e cores temáticas por raça
+const RACE_THEME = {
+  'Humano': {color:'#8a723a', icon:'<path d="M12 2 L14.5 9 H22 L16 13.5 L18 21 L12 16.5 L6 21 L8 13.5 L2 9 H9.5 Z"/>'},
+  'Elfo': {color:'#3f7a5c', icon:'<path d="M4 20 C4 10 10 4 20 4 C20 14 14 20 4 20 Z"/><path d="M4 20 C9 15 13 11 20 4"/>'},
+  'Anão': {color:'#7a5a2e', icon:'<path d="M4 16 H20 L17 12 H7 Z"/><rect x="10" y="16" width="4" height="5" rx="1"/><line x1="8" y1="21" x2="16" y2="21"/>'},
+  'Halfling': {color:'#a67c3d', icon:'<ellipse cx="10" cy="15" rx="4" ry="6"/><circle cx="7" cy="6" r="1.3"/><circle cx="10" cy="4.5" r="1.3"/><circle cx="13" cy="5" r="1.3"/><circle cx="15" cy="7" r="1.3"/>'},
+  'Draconato': {color:'#8a2e2e', icon:'<path d="M12 2 L20 10 L16 22 L8 22 L4 10 Z"/><line x1="12" y1="2" x2="12" y2="22"/>'},
+  'Gnomo': {color:'#4a6b8a', icon:'<circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="7" y2="7"/><line x1="17" y1="17" x2="19.1" y2="19.1"/><line x1="19.1" y1="4.9" x2="17" y2="7"/><line x1="7" y1="17" x2="4.9" y2="19.1"/>'},
+  'Meio-Elfo': {color:'#6b7a9e', icon:'<circle cx="9" cy="12" r="7"/><circle cx="15" cy="12" r="7"/>'},
+  'Meio-Orc': {color:'#4a5a2e', icon:'<path d="M8 4 C8 10 6 14 4 16 C7 16 9 14 9 10 Z"/><path d="M16 4 C16 10 18 14 20 16 C17 16 15 14 15 10 Z"/>'},
+  'Tiefling': {color:'#6b2e4a', icon:'<path d="M9 14 C6 10 6 5 9 2"/><path d="M15 14 C18 10 18 5 15 2"/><path d="M9 14 C9 18 15 18 15 14"/>'},
+  'Aasimar': {color:'#c9a84e', icon:'<ellipse cx="12" cy="5" rx="5" ry="1.6"/><path d="M12 8 C7 10 4 14 3 19 C7 18 10 15 12 12 C14 15 17 18 21 19 C20 14 17 10 12 8 Z"/>'},
+  'Firbolg': {color:'#4a6b3a', icon:'<path d="M12 2 L15 8 L12 7 L17 12 L12 11 L18 17 L6 17 L12 11 L7 12 L12 7 L9 8 Z"/>'},
+  'Goliath': {color:'#6b5a4a', icon:'<path d="M2 19 L9 7 L13 13 L16 9 L22 19 Z"/>'},
+  'Genasi da Água': {color:'#2e5a7a', icon:'<path d="M12 3 C12 3 5 12 5 16 A7 7 0 0 0 19 16 C19 12 12 3 12 3 Z"/>'},
+  'Genasi do Fogo': {color:'#b5401f', icon:'<path d="M12 2 C9 6 6 9 6 13 A6 6 0 0 0 18 13 C18 9 15 6 12 2 Z"/><path d="M12 9 C11 11 10 12 10 14 A2 2 0 0 0 14 14 C14 12 13 11 12 9 Z"/>'},
+  'Genasi do Ar': {color:'#5a8ab5', icon:'<path d="M3 8 H15 A3 3 0 1 0 12 5"/><path d="M3 12 H19 A3 3 0 1 1 16 15"/><path d="M3 16 H12"/>'},
+  'Genasi da Terra': {color:'#7a5a3a', icon:'<path d="M9 2 L9 14 L5 10 Z"/><path d="M15 4 L15 18 L10 13 Z"/><path d="M19 8 L19 20 L14 15 Z"/>'},
+  'Tabaxi': {color:'#b5822e', icon:'<circle cx="12" cy="15" r="4"/><circle cx="7" cy="9" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="17" cy="9" r="1.6"/>'},
+  'Kenku': {color:'#4a4a4a', icon:'<path d="M12 2 C8 6 8 14 12 22 C13 18 13 6 12 2 Z"/><line x1="12" y1="4" x2="9" y2="7"/><line x1="12" y1="8" x2="9" y2="11"/><line x1="12" y1="12" x2="9" y2="15"/><line x1="12" y1="16" x2="9" y2="19"/>'},
+  'Lagartomem': {color:'#4a6b4a', icon:'<path d="M3 20 C7 14 10 10 12 4"/><path d="M12 4 L14 7 L10 7 Z"/><path d="M9 14 L12 12 L11 16 Z"/><path d="M6 18 L9 16 L8 20 Z"/>'},
+  'Orc': {color:'#5a2e1f', icon:'<path d="M8 3 C6 8 6 14 9 18"/><path d="M16 3 C18 8 18 14 15 18"/><path d="M9 18 C9 20 10 21 12 21 C14 21 15 20 15 18"/>'},
+  'Cambiante': {color:'#6b5a7a', icon:'<path d="M4 9 C4 5 8 3 12 3 C16 3 20 5 20 9 C20 14 16 18 12 18 C8 18 4 14 4 9 Z"/><circle cx="9" cy="9" r="1.3"/><circle cx="15" cy="9" r="1.3"/><path d="M9 13 C10 14.5 14 14.5 15 13"/>'},
+  'Owlin': {color:'#8a6a3e', icon:'<circle cx="8" cy="10" r="3.5"/><circle cx="16" cy="10" r="3.5"/><circle cx="8" cy="10" r="1.2"/><circle cx="16" cy="10" r="1.2"/><path d="M12 6 L9 3 M12 6 L15 3"/>'},
+  'Feralkin (Homebrew)': {color:'#7a3a24', icon:'<path d="M4 20 L9 12"/><path d="M8 20 L12 11"/><path d="M12 20 L14 11"/><path d="M16 20 L16 11"/>'},
+  'Runeforjado (Homebrew)': {color:'#4a6b7a', icon:'<circle cx="12" cy="12" r="8"/><line x1="12" y1="6" x2="12" y2="18"/><line x1="8" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="8" y2="15"/>'},
+};
+
+function applyRaceTheme(raceName){
+  const theme = RACE_THEME[raceName];
+  const badge = el('raceIconBadge');
+  const box = el('raceTraitsBox');
+  const title = el('raceTitle');
+  if (theme){
+    badge.style.color = theme.color;
+    badge.style.borderColor = theme.color;
+    badge.style.background = theme.color + '22';
+    badge.innerHTML = svgIcon(theme.icon);
+    box.style.borderColor = theme.color;
+    box.style.boxShadow = `inset 0 0 14px ${theme.color}33`;
+    title.innerHTML = `<span class="title-icon" style="color:${theme.color}">${svgIcon(theme.icon)}</span> ${raceName}`;
+  } else {
+    badge.style.color = ''; badge.style.borderColor = ''; badge.style.background=''; badge.innerHTML = '';
+    box.style.borderColor = ''; box.style.boxShadow = '';
+    title.textContent = raceName || 'Raça';
+  }
+  if (raceName !== lastRaceTheme){
+    pulse(badge);
+    fadeIn(box);
+    lastRaceTheme = raceName;
+  }
+}
+
+let state = {};
+
+function el(id){ return document.getElementById(id); }
+function mod(score){ return Math.floor((score-10)/2); }
+function fmt(n){ return (n>=0?'+':'') + n; }
+function profBonusFor(level){ return Math.floor((level-1)/4) + 2; }
+
+function populateSelects(){
+  el('race').innerHTML = Object.keys(RACES).map(r=>`<option value="${r}">${r}</option>`).join('');
+  el('class').innerHTML = Object.keys(CLASSES).map(c=>`<option value="${c}">${c}</option>`).join('');
+  el('class2').innerHTML = '<option value="">Nenhuma</option>' + Object.keys(CLASSES).map(c=>`<option value="${c}">${c}</option>`).join('');
+}
+
+function buildAbilities(){
+  el('abilitiesBox').innerHTML =
+    '<svg class="pentagram-deco" viewBox="0 0 300 300" aria-hidden="true"><polygon points="150,42 220.6,259.1 35.9,124.9 264.1,124.9 79.4,259.1"/></svg>' +
+    ABILITIES.map(a => `
+    <div class="ability" data-key="${a.key}">
+      <div class="hex">
+        <div class="abbr">${a.abbr}</div>
+        <input class="score" type="number" value="10" min="1" max="30">
+        <div class="mod">+0</div>
+      </div>
+      <div class="racebonus"></div>
+    </div>`).join('');
+}
+
+/* =========================================================
+   Sistema de geração de atributos — Array Padrão / Comprar Pontos / Rolar Dados
+   ========================================================= */
+const ABILGEN_STANDARD = [15,14,13,12,10,8];
+const POINTBUY_COST = {8:0,9:1,10:2,11:3,12:4,13:5,14:7,15:9};
+const POINTBUY_BUDGET = 27;
+let abilgenMethod = 'standard';
+let abilgenPool = [...ABILGEN_STANDARD];
+let abilgenAssignment = {};
+let abilgenPointBuy = {str:8,dex:8,con:8,int:8,wis:8,cha:8};
+
+function abilgenPoolValueCount(v){ return abilgenPool.filter(x=>x===v).length; }
+function abilgenAssignedCount(v, excludeKey){
+  return Object.entries(abilgenAssignment).filter(([k,val]) => val===v && k!==excludeKey).length;
+}
+function abilgenOptionAvailable(key, v){
+  return abilgenAssignedCount(v, key) < abilgenPoolValueCount(v);
+}
+function abilgenUniquePoolValues(){ return [...new Set(abilgenPool)].sort((a,b)=>b-a); }
+
+function abilgenPoolChipsHtml(){
+  const remaining = [...abilgenUniquePoolValues().flatMap(v => Array(abilgenPoolValueCount(v) - abilgenAssignedCount(v)).fill(v))];
+  const seen = [...remaining];
+  return abilgenPool.map(v => {
+    const idx = seen.indexOf(v);
+    const used = idx === -1;
+    if (idx > -1) seen.splice(idx, 1);
+    return `<span class="abilgen-chip${used ? ' used' : ''}">${v}</span>`;
+  }).join('');
+}
+
+function abilgenAssignHint(){
+  if (abilgenMethod === 'roll') return 'Balthazar rolou 4d6 (descartando o menor) seis vezes. Distribua os resultados entre os atributos.';
+  return 'Distribua os seis valores do array padrão (15, 14, 13, 12, 10, 8) entre os atributos.';
+}
+
+function renderAbilgenAssign(){
+  el('abilgenBody').innerHTML = `
+    <p class="abilgen-hint">${abilgenAssignHint()}</p>
+    <div class="abilgen-pool">${abilgenPoolChipsHtml()}</div>
+    <div class="abilgen-assign-grid">
+      ${ABILITIES.map(a => `
+        <div class="abilgen-assign-row">
+          <span class="abilgen-assign-label">${a.abbr}</span>
+          <select class="abilgen-assign-select" data-key="${a.key}">
+            <option value="">—</option>
+            ${abilgenUniquePoolValues().map(v => `<option value="${v}" ${abilgenAssignment[a.key]===v?'selected':''} ${!abilgenOptionAvailable(a.key,v)?'disabled':''}>${v}</option>`).join('')}
+          </select>
+        </div>`).join('')}
+    </div>
+    <div class="abilgen-foot">
+      ${abilgenMethod==='roll' ? '<button type="button" class="action" id="btnAbilgenReroll">🎲 Rolar novamente</button>' : ''}
+      <button type="button" class="action balthazar-button" id="btnAbilgenApply">Aplicar aos atributos</button>
+      <span class="abilgen-msg" id="abilgenMsg"></span>
+    </div>`;
+}
+
+function abilgenApplyAssignment(){
+  const missing = ABILITIES.filter(a => !abilgenAssignment[a.key]);
+  if (missing.length){ el('abilgenMsg').textContent = 'Atribua um valor a todos os atributos antes de aplicar.'; return; }
+  document.querySelectorAll('.ability').forEach(box => {
+    const key = box.dataset.key;
+    if (abilgenAssignment[key]) box.querySelector('.score').value = abilgenAssignment[key];
+  });
+  recalc();
+  el('abilgenMsg').textContent = 'Atributos aplicados à ficha!';
+}
+
+function rollAbilityScore(){
+  const rolls = Array.from({length:4}, () => 1 + Math.floor(Math.random()*6)).sort((a,b)=>a-b);
+  rolls.shift();
+  return rolls.reduce((s,n)=>s+n, 0);
+}
+function rollAbilgenPool(){
+  abilgenPool = Array.from({length:6}, rollAbilityScore).sort((a,b)=>b-a);
+  abilgenAssignment = {};
+  renderAbilgenAssign();
+}
+
+function abilgenPointBuySpent(){
+  return ABILITIES.reduce((sum,a) => sum + (POINTBUY_COST[abilgenPointBuy[a.key]] || 0), 0);
+}
+function renderAbilgenPointBuy(){
+  const spent = abilgenPointBuySpent();
+  const remaining = POINTBUY_BUDGET - spent;
+  el('abilgenBody').innerHTML = `
+    <p class="abilgen-hint">Comece com 8 em cada atributo e gaste seus 27 pontos. Valores altos custam mais pontos (o máximo nesta etapa é 15).</p>
+    <div class="abilgen-budget">Pontos restantes: <strong>${remaining}</strong> / ${POINTBUY_BUDGET}</div>
+    <div class="abilgen-pb-grid">
+      ${ABILITIES.map(a => {
+        const val = abilgenPointBuy[a.key];
+        const costUp = POINTBUY_COST[val+1] !== undefined ? POINTBUY_COST[val+1] - POINTBUY_COST[val] : Infinity;
+        return `<div class="abilgen-pb-row">
+          <span class="abilgen-assign-label">${a.abbr}</span>
+          <button type="button" class="abilgen-pb-btn" data-key="${a.key}" data-dir="-1" ${val<=8?'disabled':''}>−</button>
+          <span class="abilgen-pb-val">${val}</span>
+          <button type="button" class="abilgen-pb-btn" data-key="${a.key}" data-dir="1" ${(val>=15 || costUp>remaining)?'disabled':''}>+</button>
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="abilgen-foot">
+      <button type="button" class="action balthazar-button" id="btnAbilgenApply">Aplicar aos atributos</button>
+      <span class="abilgen-msg" id="abilgenMsg"></span>
+    </div>`;
+}
+
+function abilgenApplyPointBuy(){
+  document.querySelectorAll('.ability').forEach(box => {
+    box.querySelector('.score').value = abilgenPointBuy[box.dataset.key];
+  });
+  recalc();
+  el('abilgenMsg').textContent = 'Atributos aplicados à ficha!';
+}
+
+function renderAbilgenBody(){
+  if (abilgenMethod === 'pointbuy') renderAbilgenPointBuy();
+  else renderAbilgenAssign();
+}
+
+function initAbilgen(){
+  el('abilgenMethods').addEventListener('click', e => {
+    const btn = e.target.closest('[data-method]');
+    if (!btn) return;
+    abilgenMethod = btn.dataset.method;
+    document.querySelectorAll('.abilgen-method').forEach(b => b.classList.toggle('active', b===btn));
+    if (abilgenMethod === 'standard'){ abilgenPool = [...ABILGEN_STANDARD]; abilgenAssignment = {}; renderAbilgenBody(); }
+    else if (abilgenMethod === 'roll'){ rollAbilgenPool(); }
+    else { renderAbilgenBody(); }
+  });
+  el('abilgenBody').addEventListener('click', e => {
+    if (e.target.id === 'btnAbilgenReroll'){ rollAbilgenPool(); return; }
+    if (e.target.id === 'btnAbilgenApply'){
+      if (abilgenMethod === 'pointbuy') abilgenApplyPointBuy(); else abilgenApplyAssignment();
+      return;
+    }
+    const pbBtn = e.target.closest('.abilgen-pb-btn');
+    if (pbBtn){
+      const key = pbBtn.dataset.key, dir = Number(pbBtn.dataset.dir);
+      const cur = abilgenPointBuy[key], next = cur + dir;
+      if (next < 8 || next > 15) return;
+      const nextSpent = abilgenPointBuySpent() - POINTBUY_COST[cur] + POINTBUY_COST[next];
+      if (nextSpent > POINTBUY_BUDGET) return;
+      abilgenPointBuy[key] = next;
+      renderAbilgenPointBuy();
+    }
+  });
+  el('abilgenBody').addEventListener('change', e => {
+    if (e.target.matches('.abilgen-assign-select')){
+      const key = e.target.dataset.key;
+      abilgenAssignment[key] = e.target.value ? Number(e.target.value) : null;
+      renderAbilgenBody();
+    }
+  });
+  renderAbilgenBody();
+}
+
+function buildSavesAndSkills(){
+  el('savesTable').innerHTML = ABILITIES.map(a => `
+    <tr data-save="${a.key}">
+      <td class="prof"><input type="checkbox"></td>
+      <td class="abbr">${a.abbr}</td>
+      <td>${a.label}</td>
+      <td class="total rollable" data-roll="save" data-key="${a.key}" title="Rolar teste de resistência">+0</td>
+    </tr>`).join('');
+
+  el('skillsTable').innerHTML = SKILLS.map(([name,ab]) => `
+    <tr data-skill="${name}" data-ability="${ab}" class="${name==='Percepção'?'passive':''}">
+      <td class="prof"><input type="checkbox" class="skill-prof"></td>
+      <td class="exp"><input type="checkbox" class="skill-exp" title="Especialização (dobra a proficiência)"></td>
+      <td class="abbr">${ab.toUpperCase()}</td>
+      <td>${name}</td>
+      <td class="total rollable" data-roll="skill" data-key="${name}" title="Rolar perícia">+0</td>
+    </tr>`).join('');
+}
+
+function buildExhaustion(){
+  const labels = ['0','1','2','3','4','5','6'];
+  el('exhaustionLevels').innerHTML = labels.map(l => `<div class="lvl" data-lvl="${l}">${l}</div>`).join('');
+}
+
+function buildConditions(){
+  el('conditionsBox').innerHTML = CONDITIONS.map(c => `<div class="cond-tag" data-cond="${c}">${c}</div>`).join('');
+}
+
+let lastVariableBonusRace = undefined;
+
+function renderVariableBonusSelects(raceDef){
+  const wrap = el('variableBonusSelects');
+  const field = el('variableBonusField');
+  const label = el('variableBonusLabel');
+  if (!raceDef || !raceDef.variableBonus){
+    field.style.display = 'none';
+    wrap.innerHTML = '';
+    return;
+  }
+  field.style.display = '';
+  const n = raceDef.variableBonus;
+  label.textContent = n > 1 ? `Bônus Variável (+1 × ${n})` : 'Bônus Variável (+1)';
+  const exclude = new Set(raceDef.variableExclude || []);
+  const avail = ABILITIES.filter(a => !exclude.has(a.key));
+  const opts = avail.map(a=>`<option value="${a.key}">${a.label}</option>`).join('');
+  wrap.innerHTML = Array.from({length:n}).map((_,i)=>`<select class="var-bonus-select" data-idx="${i}">${opts}</select>`).join('');
+  wrap.querySelectorAll('select').forEach((s,i)=>{
+    s.value = (avail[i % avail.length] || avail[0]).key;
+  });
+}
+
+function variableBonusMap(race){
+  const map = {};
+  if (!race || !race.variableBonus) return map;
+  document.querySelectorAll('#variableBonusSelects select').forEach(s=>{
+    map[s.value] = (map[s.value]||0) + 1;
+  });
+  return map;
+}
+
+function currentAbilityScores(){
+  const raceKey = el('race').value;
+  const race = RACES[raceKey] || {bonus:{}};
+  const varMap = variableBonusMap(race);
+  const scores = {};
+  document.querySelectorAll('.ability').forEach(box=>{
+    const key = box.dataset.key;
+    const base = parseInt(box.querySelector('.score').value) || 0;
+    const bonus = (race.bonus[key] || 0) + (varMap[key] || 0);
+    scores[key] = base + bonus;
+    box.querySelector('.mod').textContent = fmt(mod(base+bonus));
+    box.querySelector('.racebonus').textContent = bonus ? `raça +${bonus} → total ${base+bonus}` : '';
+  });
+  return scores;
+}
+
+function recalc(){
+  const level = Math.max(1, Math.min(20, parseInt(el('level').value) || 1));
+  el('level').value = level;
+
+  const class2Key = el('class2').value;
+  const level2 = class2Key ? Math.max(0, Math.min(19, parseInt(el('level2').value) || 0)) : 0;
+  el('level2').value = level2;
+  const totalLevel = Math.min(20, level + level2);
+
+  const pb = profBonusFor(totalLevel);
+  el('profBonus').textContent = fmt(pb);
+
+  // toggle half-elf variable bonus picker
+  const raceKey = el('race').value;
+  const raceDef = RACES[raceKey];
+  if (raceKey !== lastVariableBonusRace){
+    renderVariableBonusSelects(raceDef);
+    lastVariableBonusRace = raceKey;
+  }
+
+  const scores = currentAbilityScores();
+
+  // saves
+  const classKey = el('class').value;
+  const cls = CLASSES[classKey] || {saves:[]};
+  const cls2 = CLASSES[class2Key] || null;
+  const saveKeys = new Set(cls.saves || []);
+  document.querySelectorAll('#savesTable tr').forEach(tr=>{
+    const key = tr.dataset.save;
+    const cb = tr.querySelector('input[type=checkbox]');
+    // auto-check based on class(es) unless user already touched it manually this session
+    if (!tr.dataset.userTouched) cb.checked = saveKeys.has(key);
+    const total = mod(scores[key]) + (cb.checked ? pb : 0);
+    tr.querySelector('.total').textContent = fmt(total);
+  });
+
+  // skills (proficiency + optional expertise = double proficiency)
+  let passivePercTotal = 10;
+  document.querySelectorAll('#skillsTable tr').forEach(tr=>{
+    const ab = tr.dataset.ability;
+    const cb = tr.querySelector('.skill-prof');
+    const exp = tr.querySelector('.skill-exp');
+    if (!cb.checked) exp.checked = false;
+    exp.disabled = !cb.checked;
+    const profMult = cb.checked ? (exp.checked ? 2 : 1) : 0;
+    const total = mod(scores[ab]) + pb * profMult;
+    tr.querySelector('.total').textContent = fmt(total);
+    if (tr.dataset.skill === 'Percepção') passivePercTotal = 10 + total;
+  });
+  el('passivePerc').textContent = passivePercTotal;
+
+  // combat
+  el('initiative').textContent = fmt(mod(scores.dex));
+  const race = RACES[raceKey];
+  el('speed').textContent = race ? race.speed : '9m';
+  let hitDieText = cls.hitDie ? `${level}${cls.hitDie}` : '—';
+  if (cls2 && cls2.hitDie && level2 > 0) hitDieText += ` + ${level2}${cls2.hitDie}`;
+  el('hitDie').textContent = hitDieText;
+
+  // traits
+  el('raceTitle').textContent = raceKey || 'Raça';
+  el('classTitle').textContent = classKey || 'Classe';
+  applyClassTheme(classKey);
+  el('raceTraits').innerHTML = race ? `<ul>${race.traits.map(t=>`<li>${t}</li>`).join('')}</ul>${race.source?`<div class="source-tag">${race.source}</div>`:''}` : `<div class="empty">Escolha uma raça acima.</div>`;
+  applyRaceTheme(raceKey);
+  let classTraitsHtml = cls.traits ? `<ul>${cls.traits.map(t=>`<li>${t}</li>`).join('')}
+      <li><em>Dado de Vida:</em> ${cls.hitDie} · <em>Habilidade Principal:</em> ${cls.primary} · <em>Perícias à escolha:</em> ${cls.skills}</li></ul>${cls.source?`<div class="source-tag">${cls.source}</div>`:''}` : `<div class="empty">Escolha uma classe acima.</div>`;
+  if (cls2 && level2 > 0){
+    classTraitsHtml += `<div style="margin-top:10px; padding-top:10px; border-top:1px dashed var(--rule);"><em>Multiclasse — ${class2Key} (nível ${level2}):</em><ul>${cls2.traits.map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
+  }
+  el('classTraits').innerHTML = classTraitsHtml;
+
+  // exhaustion active state
+  const exLvl = parseInt(el('exhaustionLevels').dataset.value || '0');
+  document.querySelectorAll('#exhaustionLevels .lvl').forEach(d=>{
+    d.classList.toggle('on', parseInt(d.dataset.lvl) <= exLvl && exLvl > 0);
+  });
+
+  renderSpellSlots(cls, level, pb, scores, cls2, level2);
+}
+
+const ABBR_LABEL = {str:'Força', dex:'Destreza', con:'Constituição', int:'Inteligência', wis:'Sabedoria', cha:'Carisma'};
+let slotUsage = {}; // { spellLevel: [bool, bool, ...] }
+
+function getUsageArray(spellLevel, max){
+  let arr = slotUsage[spellLevel] || [];
+  arr = arr.slice(0, max);
+  while (arr.length < max) arr.push(false);
+  slotUsage[spellLevel] = arr;
+  return arr;
+}
+
+function renderSlotRow(spellLevel, max, label){
+  const arr = getUsageArray(spellLevel, max);
+  const pips = arr.map((used, idx) => `<div class="slot-pip ${used?'used':''}" data-level="${spellLevel}" data-idx="${idx}" title="Espaço de ${label}"></div>`).join('');
+  return `<div class="slot-level"><span class="lvl-tag">${label}</span>${pips}</div>`;
+}
+
+function renderSpellSlots(cls, level, pb, scores, cls2, level2){
+  const type = cls.caster || 'none';
+  const type2 = cls2 ? (cls2.caster || 'none') : 'none';
+  const wrap = el('slotsWrap');
+  const isMulti = !!(cls2 && level2 > 0);
+
+  if (type === 'none' && (!isMulti || type2 === 'none')){
+    el('casterType').textContent = 'Sem magia';
+    el('castAbilityLabel').textContent = '—';
+    el('spellDC').textContent = '—';
+    el('spellAttack').textContent = '—';
+    wrap.innerHTML = `<div class="slot-empty-note">Essa classe não conjura magias por padrão (a não ser que você pegue um talento, subclasse ou multiclasse que conceda conjuração). Ainda assim, pode usar o grimório abaixo pra anotar pergaminhos, poções ou magias de itens.</div>`;
+    return;
+  }
+
+  // Primary casting stats (based on class 1, or class 2 if class 1 doesn't cast)
+  const primaryCaster = type !== 'none' ? cls : cls2;
+  const castMod = mod(scores[primaryCaster.castAbility]);
+  el('castAbilityLabel').textContent = ABBR_LABEL[primaryCaster.castAbility] || '—';
+  el('spellDC').textContent = 8 + pb + castMod;
+  el('spellAttack').textContent = fmt(pb + castMod);
+
+  if (!isMulti){
+    el('casterType').textContent = type === 'full' ? 'Completo' : type === 'half' ? 'Meio-conjurador' : type === 'artificer' ? 'Artífice' : 'Magia de Pacto';
+    if (type === 'pact'){
+      const pact = PACT_SLOTS[level];
+      wrap.innerHTML = renderSlotRow(pact.lvl, pact.n, `Nível ${pact.lvl}`);
+      return;
+    }
+    const table = type === 'full' ? FULL_SLOTS[level] : type === 'artificer' ? ARTIFICER_SLOTS[level] : HALF_SLOTS[level];
+    const rows = table.map((count, i) => count > 0 ? renderSlotRow(i+1, count, `Nível ${i+1}`) : '').filter(Boolean).join('');
+    wrap.innerHTML = rows || `<div class="slot-empty-note">Ainda sem espaços de magia neste nível.</div>`;
+    return;
+  }
+
+  // Multiclass: combine full + half (+ artificer, que conta como meio-conjurador) caster levels; pact magic (Bruxo) é separado.
+  el('casterType').textContent = 'Multiclasse';
+  let combinedLevel = 0;
+  let pactPart = null;
+  [[type, level], [type2, level2]].forEach(([t, lv]) => {
+    if (t === 'full') combinedLevel += lv;
+    else if (t === 'half' || t === 'artificer') combinedLevel += Math.floor(lv / 2);
+    else if (t === 'pact') pactPart = lv;
+  });
+  combinedLevel = Math.max(0, Math.min(20, combinedLevel));
+
+  let html = '';
+  if (combinedLevel > 0){
+    const table = FULL_SLOTS[combinedLevel];
+    html += `<div class="slot-empty-note" style="margin-bottom:8px;">Espaços de multiclasse (nível de conjurador combinado: ${combinedLevel})</div>`;
+    html += table.map((count, i) => count > 0 ? renderSlotRow('m'+(i+1), count, `Nível ${i+1}`) : '').filter(Boolean).join('');
+  }
+  if (pactPart){
+    const pact = PACT_SLOTS[pactPart];
+    html += `<div class="slot-empty-note" style="margin:12px 0 8px;">Magia de Pacto (Bruxo, nível ${pactPart})</div>`;
+    html += renderSlotRow('pact'+pact.lvl, pact.n, `Nível ${pact.lvl}`);
+  }
+  wrap.innerHTML = html || `<div class="slot-empty-note">Ainda sem espaços de magia neste nível.</div>`;
+}
+
+document.addEventListener('click', (e)=>{
+  const pip = e.target.closest('.slot-pip');
+  if (!pip) return;
+  const lvl = pip.dataset.level, idx = parseInt(pip.dataset.idx);
+  const arr = slotUsage[lvl] || [];
+  arr[idx] = !arr[idx];
+  slotUsage[lvl] = arr;
+  pip.classList.toggle('used');
+});
+
+document.addEventListener('click', (e)=>{
+  const lvlBox = e.target.closest('#exhaustionLevels .lvl');
+  if (!lvlBox) return;
+  const wrap = el('exhaustionLevels');
+  const clicked = parseInt(lvlBox.dataset.lvl);
+  const current = parseInt(wrap.dataset.value || '0');
+  wrap.dataset.value = (clicked === current) ? clicked - 1 : clicked;
+  recalc();
+});
+
+document.addEventListener('click', (e)=>{
+  const pip = e.target.closest('.death-pip');
+  if (!pip) return;
+  pip.classList.toggle('on');
+});
+
+document.addEventListener('click', (e)=>{
+  const tag = e.target.closest('.cond-tag');
+  if (!tag) return;
+  tag.classList.toggle('on');
+});
+
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function addSpellRow(data){
+  data = data || {};
+  spellCounter++;
+  const tr = document.createElement('tr');
+  tr.className = 'spell-row';
+  tr.innerHTML = `
+    <td style="text-align:center;"><input type="checkbox" class="sp-prepared" ${data.prepared ? 'checked' : ''}></td>
+    <td><input type="text" class="sp-name" value="${escapeHtml(data.name||'')}" placeholder="Nome da magia"></td>
+    <td><input type="number" class="sp-level" min="0" max="9" value="${data.level ?? 0}"></td>
+    <td><input type="text" class="sp-school" value="${escapeHtml(data.school||'')}" placeholder="Evocação..."></td>
+    <td><input type="text" class="sp-time" value="${escapeHtml(data.time||'')}" placeholder="1 ação"></td>
+    <td><input type="text" class="sp-range" value="${escapeHtml(data.range||'')}" placeholder="18 metros"></td>
+    <td><input type="text" class="sp-duration" value="${escapeHtml(data.duration||'')}" placeholder="Instantânea"></td>
+    <td><input type="text" class="sp-effect spell-effect" value="${escapeHtml(data.effect||'')}" placeholder="Breve efeito..."></td>
+    <td><button type="button" class="btn-remove-spell" title="Remover magia">✕</button></td>`;
+  el('spellsBody').appendChild(tr);
+  tr.querySelector('.btn-remove-spell').addEventListener('click', ()=> tr.remove());
+}
+
+function collectSpellList(){
+  return Array.from(document.querySelectorAll('#spellsBody tr')).map(tr => ({
+    prepared: tr.querySelector('.sp-prepared').checked,
+    name: tr.querySelector('.sp-name').value,
+    level: tr.querySelector('.sp-level').value,
+    school: tr.querySelector('.sp-school').value,
+    time: tr.querySelector('.sp-time').value,
+    range: tr.querySelector('.sp-range').value,
+    duration: tr.querySelector('.sp-duration').value,
+    effect: tr.querySelector('.sp-effect').value,
+  }));
+}
+
+function addAttackRow(data){
+  data = data || {};
+  const tr = document.createElement('tr');
+  tr.className = 'attack-row';
+  tr.innerHTML = `
+    <td><input type="text" class="atk-name" value="${escapeHtml(data.name||'')}" placeholder="Espada longa"></td>
+    <td style="display:flex; align-items:center; gap:4px;">
+      <input type="text" class="atk-bonus" value="${escapeHtml(data.bonus ?? '+0')}" placeholder="+5" style="width:48px;">
+      <button type="button" class="btn-remove-spell atk-roll-btn" title="Rolar 1d20 + bônus" style="color:var(--arcane); font-size:14px;">🎲</button>
+    </td>
+    <td><input type="text" class="atk-damage" value="${escapeHtml(data.damage||'')}" placeholder="1d8+3 cortante"></td>
+    <td><input type="text" class="atk-props" value="${escapeHtml(data.props||'')}" placeholder="Versátil, Leve..."></td>
+    <td><button type="button" class="btn-remove-attack" title="Remover ataque">✕</button></td>`;
+  el('attacksBody').appendChild(tr);
+  tr.querySelector('.btn-remove-attack').addEventListener('click', ()=> tr.remove());
+  tr.querySelector('.atk-roll-btn').addEventListener('click', ()=>{
+    const bonus = parseInt(tr.querySelector('.atk-bonus').value) || 0;
+    const name = tr.querySelector('.atk-name').value || 'Ataque';
+    rollD20(bonus, `Ataque · ${name}`);
+  });
+}
+
+function collectAttacks(){
+  return Array.from(document.querySelectorAll('#attacksBody tr')).map(tr => ({
+    name: tr.querySelector('.atk-name').value,
+    bonus: tr.querySelector('.atk-bonus').value,
+    damage: tr.querySelector('.atk-damage').value,
+    props: tr.querySelector('.atk-props').value,
+  }));
+}
+
+let portraitData = '';
+function setPortrait(dataUrl){
+  portraitData = dataUrl || '';
+  const box = el('portraitBox');
+  box.innerHTML = portraitData ? `<img src="${portraitData}" alt="Retrato do personagem">` : `<span id="portraitPlaceholder">sem<br>imagem</span>`;
+}
+el('portraitBox').addEventListener('click', ()=> el('portraitInput').click());
+el('portraitInput').addEventListener('change', (e)=>{
+  const file = e.target.files[0];
+  if (!file) return;
+  openImageEditor(file, { shape:'circle', outputSize:480, onApply: setPortrait });
+});
+el('btnPortraitRemove').addEventListener('click', ()=>{ setPortrait(''); el('portraitInput').value=''; });
+
+/* =========================================================
+   Editor de Imagem — recorte e zoom para retratos e tokens
+   ========================================================= */
+const imgEditState = { img:null, zoom:1, offsetX:0, offsetY:0, dragging:false, lastX:0, lastY:0, shape:'circle', onApply:null, outputSize:480 };
+
+function openImageEditor(file, opts){
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    const img = new Image();
+    img.onload = ()=>{
+      imgEditState.img = img;
+      imgEditState.zoom = 1;
+      imgEditState.offsetX = 0;
+      imgEditState.offsetY = 0;
+      imgEditState.shape = (opts && opts.shape) || 'circle';
+      imgEditState.outputSize = (opts && opts.outputSize) || 480;
+      imgEditState.onApply = (opts && opts.onApply) || null;
+      el('imgEditZoom').value = 100;
+      el('imgEditModal').classList.add('show');
+      el('imgEditModal').setAttribute('aria-hidden','false');
+      renderImgEdit();
+    };
+    img.onerror = ()=> flashMsg('Não foi possível ler essa imagem.');
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function imgEditFrameParams(size){
+  const img = imgEditState.img;
+  const baseScale = Math.max(size / img.naturalWidth, size / img.naturalHeight);
+  const scale = baseScale * imgEditState.zoom;
+  return { drawW: img.naturalWidth * scale, drawH: img.naturalHeight * scale, scale };
+}
+
+function renderImgEdit(){
+  const canvas = el('imgEditCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+  const img = imgEditState.img;
+  if (!img) return;
+  ctx.save();
+  if (imgEditState.shape === 'circle'){ ctx.beginPath(); ctx.arc(W/2, H/2, W/2, 0, Math.PI*2); ctx.clip(); }
+  ctx.fillStyle = '#0c0906'; ctx.fillRect(0,0,W,H);
+  const { drawW, drawH } = imgEditFrameParams(W);
+  const cx = W/2 + imgEditState.offsetX, cy = H/2 + imgEditState.offsetY;
+  ctx.drawImage(img, cx - drawW/2, cy - drawH/2, drawW, drawH);
+  ctx.restore();
+  ctx.strokeStyle = 'rgba(217,171,78,.9)'; ctx.lineWidth = 3;
+  ctx.beginPath();
+  if (imgEditState.shape === 'circle') ctx.arc(W/2, H/2, W/2 - 2, 0, Math.PI*2);
+  else ctx.rect(2,2,W-4,H-4);
+  ctx.stroke();
+}
+
+function imgEditClampOffset(){
+  const canvas = el('imgEditCanvas');
+  const W = canvas.width, H = canvas.height;
+  const { drawW, drawH } = imgEditFrameParams(W);
+  const maxX = Math.max(0, (drawW - W)/2);
+  const maxY = Math.max(0, (drawH - H)/2);
+  imgEditState.offsetX = Math.max(-maxX, Math.min(maxX, imgEditState.offsetX));
+  imgEditState.offsetY = Math.max(-maxY, Math.min(maxY, imgEditState.offsetY));
+}
+
+function imgEditPointerDown(e){
+  if (!imgEditState.img) return;
+  imgEditState.dragging = true;
+  imgEditState.lastX = e.clientX; imgEditState.lastY = e.clientY;
+  el('imgEditStage').setPointerCapture(e.pointerId);
+}
+function imgEditPointerMove(e){
+  if (!imgEditState.dragging) return;
+  const dx = e.clientX - imgEditState.lastX, dy = e.clientY - imgEditState.lastY;
+  imgEditState.lastX = e.clientX; imgEditState.lastY = e.clientY;
+  imgEditState.offsetX += dx; imgEditState.offsetY += dy;
+  imgEditClampOffset();
+  renderImgEdit();
+}
+function imgEditPointerUp(){ imgEditState.dragging = false; }
+
+function closeImageEditor(){
+  el('imgEditModal').classList.remove('show');
+  el('imgEditModal').setAttribute('aria-hidden','true');
+  imgEditState.img = null;
+  imgEditState.onApply = null;
+}
+
+function applyImageEditor(){
+  const img = imgEditState.img;
+  if (!img) return;
+  const OUT = imgEditState.outputSize;
+  const canvas = document.createElement('canvas');
+  canvas.width = OUT; canvas.height = OUT;
+  const ctx = canvas.getContext('2d');
+  const ratio = OUT / el('imgEditCanvas').width;
+  if (imgEditState.shape === 'circle'){ ctx.beginPath(); ctx.arc(OUT/2, OUT/2, OUT/2, 0, Math.PI*2); ctx.clip(); }
+  ctx.fillStyle = '#0c0906'; ctx.fillRect(0,0,OUT,OUT);
+  const { drawW, drawH } = imgEditFrameParams(OUT);
+  const cx = OUT/2 + imgEditState.offsetX*ratio, cy = OUT/2 + imgEditState.offsetY*ratio;
+  ctx.drawImage(img, cx - drawW/2, cy - drawH/2, drawW, drawH);
+  const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+  const cb = imgEditState.onApply;
+  closeImageEditor();
+  if (cb) cb(dataUrl);
+}
+
+function initImageEditor(){
+  const canvas = el('imgEditCanvas');
+  canvas.width = 260; canvas.height = 260;
+  const stage = el('imgEditStage');
+  stage.addEventListener('pointerdown', imgEditPointerDown);
+  stage.addEventListener('pointermove', imgEditPointerMove);
+  stage.addEventListener('pointerup', imgEditPointerUp);
+  stage.addEventListener('pointercancel', imgEditPointerUp);
+  el('imgEditZoom').addEventListener('input', e=>{
+    imgEditState.zoom = Number(e.target.value)/100;
+    imgEditClampOffset();
+    renderImgEdit();
+  });
+  el('btnImgEditApply').addEventListener('click', applyImageEditor);
+  el('btnCloseImgEdit').addEventListener('click', closeImageEditor);
+  el('btnImgEditCancel').addEventListener('click', closeImageEditor);
+  el('imgEditModal').addEventListener('click', e=>{ if (e.target===el('imgEditModal')) closeImageEditor(); });
+  document.addEventListener('keydown', e=>{ if (e.key==='Escape' && el('imgEditModal').classList.contains('show')) closeImageEditor(); });
+}
+initImageEditor();
+
+function markTouched(e){
+  const tr = e.target.closest('tr');
+  if (tr) tr.dataset.userTouched = '1';
+}
+
+function collectState(){
+  const abilities = {};
+  document.querySelectorAll('.ability').forEach(box=>{
+    abilities[box.dataset.key] = box.querySelector('.score').value;
+  });
+  const saves = {};
+  document.querySelectorAll('#savesTable tr').forEach(tr=>{
+    saves[tr.dataset.save] = tr.querySelector('input[type=checkbox]').checked;
+  });
+  const skills = {};
+  document.querySelectorAll('#skillsTable tr').forEach(tr=>{
+    skills[tr.dataset.skill] = { prof: tr.querySelector('.skill-prof').checked, exp: tr.querySelector('.skill-exp').checked };
+  });
+  const deathSaves = {
+    success: Array.from(document.querySelectorAll('.death-pip.success')).map(p=>p.classList.contains('on')),
+    fail: Array.from(document.querySelectorAll('.death-pip.fail')).map(p=>p.classList.contains('on')),
+  };
+  const conditions = Array.from(document.querySelectorAll('.cond-tag.on')).map(c=>c.dataset.cond);
+
+  return {
+    charName: el('charName').value, race: el('race').value, class: el('class').value,
+    level: el('level').value, background: el('background').value, alignment: el('alignment').value,
+    player: el('player').value, ac: el('ac').value, hpMax: el('hpMax').value,
+    hpCurrent: el('hpCurrent').value, hpTemp: el('hpTemp').value,
+    equipment: el('equipment').value,
+    personality: el('personality').value, notes: el('notes').value,
+    abilities, saves, skills,
+    spellList: collectSpellList(), slotUsage,
+    class2: el('class2').value, level2: el('level2').value,
+    halfElfA: '', halfElfB: '', // mantido apenas por compatibilidade com fichas salvas antigas
+    variableBonusPicks: Array.from(document.querySelectorAll('#variableBonusSelects select')).map(s=>s.value),
+    inspiration: el('inspiration').checked,
+    deathSaves, exhaustion: el('exhaustionLevels').dataset.value || '0', conditions,
+    profWeapons: el('profWeapons').value, profTools: el('profTools').value, profLanguages: el('profLanguages').value,
+    coins: { cp: el('coinCP').value, sp: el('coinSP').value, ep: el('coinEP').value, gp: el('coinGP').value, pp: el('coinPP').value },
+    attacks: collectAttacks(), portraitData,
+  };
+}
+
+function applyState(s){
+  el('charName').value = s.charName || '';
+  el('race').value = s.race || 'Humano';
+  el('class').value = s.class || 'Guerreiro';
+  el('level').value = s.level || 1;
+  el('background').value = s.background || '';
+  el('alignment').value = s.alignment || 'Neutro';
+  el('player').value = s.player || '';
+  el('ac').value = s.ac || 10;
+  el('hpMax').value = s.hpMax || 10;
+  el('hpCurrent').value = s.hpCurrent || 10;
+  el('hpTemp').value = s.hpTemp || 0;
+  el('equipment').value = s.equipment || '';
+  el('personality').value = s.personality || '';
+  el('notes').value = s.notes || '';
+
+  el('class2').value = s.class2 || '';
+  el('level2').value = s.level2 || 0;
+  const raceDefForLoad = RACES[s.race] || RACES['Humano'];
+  renderVariableBonusSelects(raceDefForLoad);
+  lastVariableBonusRace = s.race || 'Humano';
+  (s.variableBonusPicks || []).forEach((val,i)=>{
+    const sel = document.querySelectorAll('#variableBonusSelects select')[i];
+    if (sel && val) sel.value = val;
+  });
+  el('inspiration').checked = !!s.inspiration;
+
+  el('profWeapons').value = s.profWeapons || '';
+  el('profTools').value = s.profTools || '';
+  el('profLanguages').value = s.profLanguages || '';
+
+  const coins = s.coins || {};
+  el('coinCP').value = coins.cp || 0; el('coinSP').value = coins.sp || 0; el('coinEP').value = coins.ep || 0;
+  el('coinGP').value = coins.gp || 0; el('coinPP').value = coins.pp || 0;
+
+  setPortrait(s.portraitData || '');
+
+  document.querySelectorAll('.death-pip').forEach(p=>p.classList.remove('on'));
+  if (s.deathSaves){
+    document.querySelectorAll('.death-pip.success').forEach((p,i)=> p.classList.toggle('on', !!(s.deathSaves.success||[])[i]));
+    document.querySelectorAll('.death-pip.fail').forEach((p,i)=> p.classList.toggle('on', !!(s.deathSaves.fail||[])[i]));
+  }
+  el('exhaustionLevels').dataset.value = s.exhaustion || '0';
+
+  document.querySelectorAll('.cond-tag').forEach(tag=>{
+    tag.classList.toggle('on', (s.conditions || []).includes(tag.dataset.cond));
+  });
+
+  el('attacksBody').innerHTML = '';
+  (s.attacks || []).forEach(addAttackRow);
+
+  el('spellsBody').innerHTML = '';
+  (s.spellList || []).forEach(addSpellRow);
+  slotUsage = s.slotUsage || {};
+
+  document.querySelectorAll('.ability').forEach(box=>{
+    box.querySelector('.score').value = (s.abilities && s.abilities[box.dataset.key]) || 10;
+  });
+  document.querySelectorAll('#savesTable tr').forEach(tr=>{
+    if (s.saves && tr.dataset.save in s.saves){
+      tr.querySelector('input[type=checkbox]').checked = s.saves[tr.dataset.save];
+      tr.dataset.userTouched = '1';
+    }
+  });
+  document.querySelectorAll('#skillsTable tr').forEach(tr=>{
+    const sk = s.skills && s.skills[tr.dataset.skill];
+    if (sk){
+      tr.querySelector('.skill-prof').checked = !!sk.prof;
+      tr.querySelector('.skill-exp').checked = !!sk.exp;
+    }
+  });
+  recalc();
+}
+
+function rollD20(bonus, label){
+  const die = 1 + Math.floor(Math.random()*20);
+  const total = die + bonus;
+  const toast = el('rollToast');
+  toast.querySelector('.label').textContent = label;
+  toast.querySelector('.big').textContent = total;
+  toast.querySelector('.breakdown').textContent = `d20 (${die}) ${fmt(bonus)}`;
+  toast.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=> toast.classList.remove('show'), 2600);
+}
+
+document.addEventListener('click', (e)=>{
+  const cell = e.target.closest('[data-roll]');
+  if (!cell) return;
+  const total = parseInt(cell.textContent) || 0;
+  const type = cell.dataset.roll;
+  const label = type === 'save' ? `Resistência · ${ABBR_LABEL[cell.dataset.key]}` :
+    type === 'skill' ? `Perícia · ${cell.dataset.key}` :
+    type === 'attack' ? `Ataque · ${cell.dataset.key}` : cell.dataset.key;
+  rollD20(total, label);
+});
+
+document.addEventListener('click', (e)=>{
+  if (e.target.closest('#initiative')){
+    rollD20(mod(currentAbilityScores().dex), 'Iniciativa');
+  }
+  if (e.target.closest('#spellAttack')){
+    const val = parseInt(el('spellAttack').textContent);
+    if (!isNaN(val)) rollD20(val, 'Ataque com Magia');
+  }
+});
+
+function flashMsg(text){
+  const m = el('saveMsg'); m.textContent = text;
+  setTimeout(()=>{ if(m.textContent===text) m.textContent=''; }, 3500);
+}
+
+const STORAGE_PREFIX = 'grimorio-ficha:';
+
+function refreshSavedList(){
+  try{
+    const keys = Object.keys(localStorage).filter(k => k.startsWith(STORAGE_PREFIX));
+    const sel = el('savedList');
+    sel.innerHTML = '<option value="">— Fichas salvas —</option>' +
+      keys.map(k=>{
+        const name = k.replace(STORAGE_PREFIX,'');
+        return `<option value="${k}">${name}</option>`;
+      }).join('');
+  }catch(e){ console.error('Erro ao listar fichas', e); }
+}
+
+function saveCharacter(){
+  const s = collectState();
+  const name = (s.charName || '').trim();
+  if (!name){ flashMsg('Dê um nome ao personagem antes de salvar.'); return; }
+  try{
+    localStorage.setItem(STORAGE_PREFIX+name, JSON.stringify(s));
+    flashMsg('Ficha salva: '+name);
+    refreshSavedList();
+  }catch(e){ console.error(e); flashMsg('Não foi possível salvar (armazenamento cheio ou bloqueado).'); }
+}
+
+function loadCharacter(){
+  const key = el('savedList').value;
+  if (!key){ flashMsg('Escolha uma ficha salva na lista.'); return; }
+  try{
+    const raw = localStorage.getItem(key);
+    if (raw){ applyState(JSON.parse(raw)); flashMsg('Ficha carregada.'); }
+    else flashMsg('Não encontrei essa ficha.');
+  }catch(e){ console.error(e); flashMsg('Erro ao carregar essa ficha.'); }
+}
+
+function newCharacter(){
+  if(!confirm('Limpar a ficha atual e começar uma nova? (o que não foi salvo será perdido)')) return;
+  document.querySelectorAll('.ability .score').forEach(i=>i.value=10);
+  document.querySelectorAll('input[type=checkbox]').forEach(cb=>cb.checked=false);
+  document.querySelectorAll('#savesTable tr, #skillsTable tr').forEach(tr=>delete tr.dataset.userTouched);
+  ['charName','background','player','equipment','personality','notes','profWeapons','profTools','profLanguages'].forEach(id=>el(id).value='');
+  el('spellsBody').innerHTML = '';
+  el('attacksBody').innerHTML = '';
+  slotUsage = {};
+  el('level').value=1; el('ac').value=10; el('hpMax').value=10; el('hpCurrent').value=10; el('hpTemp').value=0;
+  el('race').value='Humano'; el('class').value='Guerreiro'; el('alignment').value='Neutro';
+  el('class2').value=''; el('level2').value=0;
+  renderVariableBonusSelects(null);
+  lastVariableBonusRace = 'Humano';
+  el('coinCP').value=0; el('coinSP').value=0; el('coinEP').value=0; el('coinGP').value=0; el('coinPP').value=0;
+  document.querySelectorAll('.death-pip').forEach(p=>p.classList.remove('on'));
+  el('exhaustionLevels').dataset.value = '0';
+  document.querySelectorAll('.cond-tag').forEach(t=>t.classList.remove('on'));
+  setPortrait('');
+  el('portraitInput').value = '';
+  recalc();
+}
+
+document.addEventListener('input', (e)=>{
+  if (e.target.matches('.score, #level, #level2, #ac')) recalc();
+});
+document.addEventListener('change', (e)=>{
+  if (e.target.matches('#race, #class, #class2, .var-bonus-select')) recalc();
+  if (e.target.matches('#savesTable input[type=checkbox]')) { markTouched(e); recalc(); }
+  if (e.target.matches('.skill-prof, .skill-exp')) recalc();
+});
+
+el('btnSave').addEventListener('click', saveCharacter);
+el('btnLoad').addEventListener('click', loadCharacter);
+el('btnNew').addEventListener('click', newCharacter);
+el('btnPrint').addEventListener('click', () => window.print());
+el('btnAddSpell').addEventListener('click', () => addSpellRow());
+el('btnAddAttack').addEventListener('click', () => addAttackRow());
+
+populateSelects();
+buildAbilities();
+initAbilgen();
+buildSavesAndSkills();
+buildExhaustion();
+buildConditions();
+el('race').value='Humano';
+el('class').value='Guerreiro';
+el('exhaustionLevels').dataset.value = '0';
+recalc();
+refreshSavedList();
+
+/* =========================================================
+   Rolador de dados avulso
+   ========================================================= */
+const DICE_FACES = [4, 6, 8, 10, 12, 20, 100];
+let selectedDie = 20;
+let diceHistoryLog = [];
+
+function buildDiceFaces(){
+  const wrap = el('diceFaces');
+  wrap.innerHTML = DICE_FACES.map(f => `<button type="button" class="die-btn${f===selectedDie?' active':''}" data-die="${f}">d${f}</button>`).join('');
+}
+
+document.addEventListener('click', (e)=>{
+  const dieBtn = e.target.closest('.die-btn');
+  if (dieBtn){
+    selectedDie = parseInt(dieBtn.dataset.die);
+    document.querySelectorAll('.die-btn').forEach(b => b.classList.toggle('active', parseInt(b.dataset.die)===selectedDie));
+  }
+});
+
+function rollCustomDice(){
+  const count = Math.min(20, Math.max(1, parseInt(el('diceCount').value) || 1));
+  const mod = parseInt(el('diceMod').value) || 0;
+  const rolls = Array.from({length: count}, () => 1 + Math.floor(Math.random() * selectedDie));
+  const sum = rolls.reduce((a,b)=>a+b, 0);
+  const total = sum + mod;
+
+  el('diceResult').style.display = 'block';
+  el('diceTotal').textContent = total;
+  el('diceParts').textContent = `${count}d${selectedDie}: [${rolls.join(', ')}]${mod ? ' ' + fmt(mod) : ''}`;
+
+  diceHistoryLog.unshift({label: `${count}d${selectedDie}${mod ? fmt(mod) : ''}`, total});
+  diceHistoryLog = diceHistoryLog.slice(0, 8);
+  renderDiceHistory();
+
+  const toast = el('rollToast');
+  toast.querySelector('.label').textContent = `${count}d${selectedDie}${mod ? ' ' + fmt(mod) : ''}`;
+  toast.querySelector('.big').textContent = total;
+  toast.querySelector('.breakdown').textContent = `[${rolls.join(', ')}]`;
+  toast.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=> toast.classList.remove('show'), 2600);
+}
+
+function renderDiceHistory(){
+  const box = el('diceHistory');
+  if (!diceHistoryLog.length){
+    box.innerHTML = '<span class="hist-empty">Nenhuma rolagem ainda.</span>';
+    return;
+  }
+  box.innerHTML = diceHistoryLog.map(h => `<div class="hist-item"><span>${h.label}</span><b>${h.total}</b></div>`).join('');
+}
+
+el('btnRollDice').addEventListener('click', rollCustomDice);
+el('btnClearHistory').addEventListener('click', ()=>{ diceHistoryLog = []; renderDiceHistory(); });
+
+/* =========================================================
+   Painéis flutuantes (abrir/fechar)
+   ========================================================= */
+function togglePanel(id){
+  const panel = el(id);
+  const isShowing = panel.classList.contains('show');
+  document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('show'));
+  if (!isShowing) panel.classList.add('show');
+}
+
+el('fabDice').addEventListener('click', () => togglePanel('dicePanel'));
+el('fabTheme').addEventListener('click', () => togglePanel('themePanel'));
+document.addEventListener('click', (e)=>{
+  const closer = e.target.closest('[data-close]');
+  if (closer) el(closer.dataset.close).classList.remove('show');
+});
+document.addEventListener('click', (e)=>{
+  document.querySelectorAll('.tool-panel.show').forEach(panel => {
+    if (!panel.contains(e.target) && !e.target.closest('.fab')){
+      panel.classList.remove('show');
+    }
+  });
+});
+
+/* =========================================================
+   Personalização de aparência (temas)
+   ========================================================= */
+const THEME_VAR_KEYS = ['--void','--leather','--parchment','--parchment-dim','--ink','--ink-soft','--gold','--gold-bright','--blood','--arcane'];
+
+const THEMES = {
+  grimorio: { name: 'Grimório Sombrio', vars: { '--void':'#16110c','--leather':'#241a11','--parchment':'#ece0c4','--parchment-dim':'#ddcda3','--ink':'#2c2114','--ink-soft':'#55442c','--gold':'#b6862c','--gold-bright':'#d9ab4e','--blood':'#7d2222','--arcane':'#3e5b68' } },
+  esmeralda: { name: 'Esmeralda Élfica', vars: { '--void':'#0c1611','--leather':'#132419','--parchment':'#e7ecdd','--parchment-dim':'#d3ddc3','--ink':'#1c2b1e','--ink-soft':'#3c5240','--gold':'#7fa668','--gold-bright':'#9fce7f','--blood':'#8a4a2e','--arcane':'#2f6b5e' } },
+  gelido: { name: 'Gélido Ártico', vars: { '--void':'#0a121c','--leather':'#111d2b','--parchment':'#e6eef5','--parchment-dim':'#cdd9e4','--ink':'#1a2733','--ink-soft':'#3f5566','--gold':'#5b8fb0','--gold-bright':'#8fc2e0','--blood':'#8a2f3c','--arcane':'#4a6f8a' } },
+  sangue: { name: 'Sangue e Aço', vars: { '--void':'#160c0c','--leather':'#241111','--parchment':'#ece0d4','--parchment-dim':'#ddc9ba','--ink':'#2c1414','--ink-soft':'#553030','--gold':'#8c2c2c','--gold-bright':'#c94a4a','--blood':'#4a0f0f','--arcane':'#5b3e3e' } },
+  arcano: { name: 'Arcano Violeta', vars: { '--void':'#130c1c','--leather':'#1e132b','--parchment':'#eae0f0','--parchment-dim':'#d4c3e0','--ink':'#241c33','--ink-soft':'#4a3c5e','--gold':'#8064b0','--gold-bright':'#a98ee0','--blood':'#6b2255','--arcane':'#3e4f8a' } },
+  deserto: { name: 'Sol do Deserto', vars: { '--void':'#1c1508','--leather':'#2b1f0d','--parchment':'#f3e6c4','--parchment-dim':'#e8d19a','--ink':'#332711','--ink-soft':'#6b5528','--gold':'#c98a2c','--gold-bright':'#f0b84e','--blood':'#8a3a1e','--arcane':'#3e6b68' } },
+  escarlate: { name: 'Escarlate Real', vars: { '--void':'#1a0505','--leather':'#3a0a0a','--parchment':'#f5efe0','--parchment-dim':'#e8dcc0','--ink':'#241a10','--ink-soft':'#5a4530','--gold':'#8c1f1f','--gold-bright':'#b8302a','--blood':'#6b1414','--arcane':'#5a4530' } },
+  veuvioleta: { name: 'Véu Violeta', vars: { '--void':'#0d0612','--leather':'#1e0f24','--parchment':'#e3d8ea','--parchment-dim':'#cbb9d8','--ink':'#221830','--ink-soft':'#4a3a5c','--gold':'#7a4a9e','--gold-bright':'#b07fd6','--blood':'#7a1f4a','--arcane':'#4a2f7a' } },
+  ciano: { name: 'Ciano Digital', vars: { '--void':'#050608','--leather':'#0a0d12','--parchment':'#0e1520','--parchment-dim':'#0a0f18','--ink':'#c8f5f0','--ink-soft':'#6fd8cc','--gold':'#00b8d4','--gold-bright':'#39ffe0','--blood':'#ff2e6e','--arcane':'#7c4dff' } },
+  ceuclaro: { name: 'Céu Claro', vars: { '--void':'#e9edf3','--leather':'#f7f9fc','--parchment':'#ffffff','--parchment-dim':'#f1f4f8','--ink':'#20242c','--ink-soft':'#5b6472','--gold':'#3b6fd6','--gold-bright':'#2f5fe0','--blood':'#d64550','--arcane':'#3b6fd6' } },
+  tinta: { name: 'Tinta e Pergaminho', vars: { '--void':'#141009','--leather':'#0c0906','--parchment':'#faf6ea','--parchment-dim':'#efe8d4','--ink':'#221c12','--ink-soft':'#5a4f3c','--gold':'#d8cdb0','--gold-bright':'#f2ead0','--blood':'#221c12','--arcane':'#6b6152' } },
+  dossie: { name: 'Dossiê Cinza', vars: { '--void':'#08090a','--leather':'#101214','--parchment':'#e9e7e2','--parchment-dim':'#d7d4ce','--ink':'#141414','--ink-soft':'#48453f','--gold':'#3a3a3a','--gold-bright':'#c9241a','--blood':'#c9241a','--arcane':'#4a6169' } },
+  maresia: { name: 'Maresia e Vinho', vars: { '--void':'#241511','--leather':'#3a2018','--parchment':'#f2e8d5','--parchment-dim':'#e6d6b8','--ink':'#2e2015','--ink-soft':'#6b5138','--gold':'#8a2e2e','--gold-bright':'#c24b3f','--blood':'#5c1f1f','--arcane':'#2f6b6b' } },
+  vivido: { name: 'Vermelho Vívido', vars: { '--void':'#f5f2ee','--leather':'#ffffff','--parchment':'#ffffff','--parchment-dim':'#f4f0ea','--ink':'#1c1c1c','--ink-soft':'#5a5a5a','--gold':'#c81e2c','--gold-bright':'#e8434c','--blood':'#c81e2c','--arcane':'#22314a' } },
+};
+
+/* Modelos de Ficha: cada um combina um layout/tipografia (data-template) com uma paleta padrão de THEMES */
+const TEMPLATES = {
+  grimorio: { name: 'Grimório (padrão)', desc: 'O visual clássico desta ficha: couro, pergaminho envelhecido e ouro.', data: 'grimorio', palette: 'grimorio' },
+  classico: { name: 'Clássica D&D', desc: 'Bordas retas, vermelho e creme — como uma ficha oficial impressa.', data: 'classico', palette: 'escarlate' },
+  pentagrama: { name: 'Pentagrama Arcano', desc: 'Atributos dispostos em estrela mística, com Carisma no centro.', data: 'pentagrama', palette: 'veuvioleta' },
+  scifi: { name: 'Protocolo Neon', desc: 'Estética cyberpunk de outro tipo de RPG: telas escuras e fonte monoespaçada.', data: 'scifi', palette: 'ciano' },
+  minimalista: { name: 'Painel Claro', desc: 'Visual limpo e moderno, como a interface padrão de um site atual.', data: 'minimalista', palette: 'ceuclaro' },
+  folio: { name: 'Fólio de Campo', desc: 'Traços de nanquim sobre pergaminho claro, atributos em selos circulares — como uma prancha oficial impressa.', data: 'folio', palette: 'tinta' },
+  vigilia: { name: 'Dossiê da Vigília', desc: 'Investigação sombria: barras pretas sólidas, fonte de máquina e atributos dispostos em círculo.', data: 'vigilia', palette: 'dossie' },
+  corsario: { name: 'Rota do Corsário', desc: 'Pergaminho náutico com faixas em vinho sobre cada seção.', data: 'corsario', palette: 'maresia' },
+  vivido: { name: 'Retrato Vívido', desc: 'Fundo claro, vermelho vibrante e selos de atributo em destaque — foco no retrato do personagem.', data: 'vivido', palette: 'vivido' },
+};
+
+const THEME_STORAGE_KEY = 'grimorio-tema';
+let activeThemeKey = 'grimorio';
+let activeTemplateKey = 'grimorio';
+
+function buildTemplateCards(){
+  const wrap = el('templateCards');
+  wrap.innerHTML = Object.entries(TEMPLATES).map(([key, t]) => {
+    const swatchColor = (THEMES[t.palette] && THEMES[t.palette].vars['--gold-bright']) || '#d9ab4e';
+    return `
+    <div class="template-card${key===activeTemplateKey?' active':''}" data-template-key="${key}">
+      <span class="swatch" style="background:${swatchColor}"></span>
+      <div class="info"><b>${t.name}</b><span>${t.desc}</span></div>
+    </div>`;
+  }).join('');
+}
+
+function selectTemplate(key){
+  const tpl = TEMPLATES[key];
+  if (!tpl) return;
+  activeTemplateKey = key;
+  document.body.dataset.template = tpl.data;
+  document.querySelectorAll('.template-card').forEach(c => c.classList.toggle('active', c.dataset.templateKey === key));
+  selectTheme(tpl.palette);
+}
+
+document.addEventListener('click', (e)=>{
+  const card = e.target.closest('.template-card');
+  if (card) selectTemplate(card.dataset.templateKey);
+});
+
+function applyVars(vars){
+  Object.entries(vars).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
+}
+
+function buildThemeSwatches(){
+  const wrap = el('themeSwatches');
+  wrap.innerHTML = Object.entries(THEMES).map(([key, t]) => `
+    <div class="theme-swatch${key===activeThemeKey?' active':''}" data-theme="${key}">
+      <div class="dots">
+        <span class="dot" style="background:${t.vars['--gold-bright']}"></span>
+        <span class="dot" style="background:${t.vars['--blood']}"></span>
+        <span class="dot" style="background:${t.vars['--arcane']}"></span>
+      </div>
+      ${t.name}
+    </div>`).join('');
+}
+
+function syncColorPickers(){
+  document.querySelectorAll('#themePanel input[type=color]').forEach(input => {
+    const varName = input.dataset.var;
+    const current = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+    if (current){
+      // converte cores rgb() se necessário pra hex, já que <input type=color> exige hex
+      input.value = toHexColor(current);
+    }
+  });
+}
+
+function toHexColor(str){
+  if (str.startsWith('#')) return str.length === 4
+    ? '#' + [...str.slice(1)].map(c => c+c).join('')
+    : str;
+  const m = str.match(/\d+/g);
+  if (!m) return '#000000';
+  return '#' + m.slice(0,3).map(n => (+n).toString(16).padStart(2,'0')).join('');
+}
+
+function persistTheme(){
+  const customVars = {};
+  THEME_VAR_KEYS.forEach(k => {
+    const v = document.documentElement.style.getPropertyValue(k);
+    if (v) customVars[k] = v.trim();
+  });
+  try{
+    localStorage.setItem(THEME_STORAGE_KEY, JSON.stringify({ template: activeTemplateKey, theme: activeThemeKey, custom: customVars }));
+  }catch(e){ console.error('Não foi possível salvar o tema', e); }
+}
+
+function selectTheme(key){
+  const theme = THEMES[key];
+  if (!theme) return;
+  activeThemeKey = key;
+  document.documentElement.style.cssText = document.documentElement.style.cssText
+    .split(';').filter(rule => !THEME_VAR_KEYS.some(k => rule.trim().startsWith(k))).join(';');
+  applyVars(theme.vars);
+  document.querySelectorAll('.theme-swatch').forEach(s => s.classList.toggle('active', s.dataset.theme === key));
+  syncColorPickers();
+  persistTheme();
+}
+
+document.addEventListener('click', (e)=>{
+  const swatch = e.target.closest('.theme-swatch');
+  if (swatch) selectTheme(swatch.dataset.theme);
+});
+
+document.querySelectorAll('#themePanel input[type=color]').forEach(input => {
+  input.addEventListener('input', ()=>{
+    document.documentElement.style.setProperty(input.dataset.var, input.value);
+    persistTheme();
+  });
+});
+
+el('btnResetTheme').addEventListener('click', ()=>{
+  document.documentElement.style.cssText = '';
+  activeThemeKey = 'grimorio';
+  activeTemplateKey = 'grimorio';
+  document.body.dataset.template = 'grimorio';
+  try{ localStorage.removeItem(THEME_STORAGE_KEY); }catch(e){}
+  buildTemplateCards();
+  buildThemeSwatches();
+  syncColorPickers();
+});
+
+function initTheme(){
+  buildTemplateCards();
+  buildThemeSwatches();
+  try{
+    const raw = localStorage.getItem(THEME_STORAGE_KEY);
+    if (raw){
+      const saved = JSON.parse(raw);
+      if (saved.template && TEMPLATES[saved.template]){
+        activeTemplateKey = saved.template;
+        document.body.dataset.template = TEMPLATES[saved.template].data;
+      }
+      if (saved.theme && THEMES[saved.theme]){
+        activeThemeKey = saved.theme;
+        applyVars(THEMES[saved.theme].vars);
+      }
+      if (saved.custom) applyVars(saved.custom);
+      buildTemplateCards();
+      buildThemeSwatches();
+    }
+  }catch(e){ console.error('Não foi possível carregar o tema salvo', e); }
+  syncColorPickers();
+}
+
+buildDiceFaces();
+initTheme();
+
+/* =========================================================
+   Balthazar — assistente local de criação de personagens
+   ========================================================= */
+const BALTHAZAR_FOCUS = {
+  balanced: null,
+  strength: ['str','con','dex','wis','cha','int'],
+  agility: ['dex','con','wis','str','cha','int'],
+  arcane: ['int','con','dex','wis','cha','str'],
+  devotion: ['wis','con','dex','cha','str','int'],
+  presence: ['cha','con','dex','wis','str','int'],
+};
+const BALTHAZAR_BACKGROUNDS = {
+  'Bárbaro':'Forasteiro', 'Bardo':'Artista', 'Bruxo':'Charlatão', 'Clérigo':'Acólito',
+  'Druida':'Eremita', 'Feiticeiro':'Nobre', 'Guerreiro':'Soldado', 'Ladino':'Criminoso',
+  'Mago':'Sábio', 'Monge':'Eremita', 'Paladino':'Acólito', 'Patrulheiro':'Forasteiro',
+  'Artífice':'Artesão da Guilda', 'Caçador de Sangue':'Assombrado', 'Arauto Rúnico':'Soldado',
+};
+const BALTHAZAR_KITS = {
+  'Bárbaro':{weapon:'Machado grande', damage:'1d12 cortante', props:'Pesada, duas mãos', ability:'str'},
+  'Bardo':{weapon:'Rapieira', damage:'1d8 perfurante', props:'Acuidade', ability:'dex'},
+  'Bruxo':{weapon:'Adaga ritual', damage:'1d4 perfurante', props:'Acuidade, leve', ability:'dex'},
+  'Clérigo':{weapon:'Maça', damage:'1d6 contundente', props:'Simples', ability:'str'},
+  'Druida':{weapon:'Cajado', damage:'1d6 contundente', props:'Versátil (1d8)', ability:'str'},
+  'Feiticeiro':{weapon:'Adaga', damage:'1d4 perfurante', props:'Acuidade, leve', ability:'dex'},
+  'Guerreiro':{weapon:'Espada longa', damage:'1d8 cortante', props:'Versátil (1d10)', ability:'str'},
+  'Ladino':{weapon:'Rapieira', damage:'1d8 perfurante', props:'Acuidade', ability:'dex'},
+  'Mago':{weapon:'Adaga', damage:'1d4 perfurante', props:'Acuidade, leve', ability:'dex'},
+  'Monge':{weapon:'Bordão', damage:'1d6 contundente', props:'Versátil (1d8)', ability:'dex'},
+  'Paladino':{weapon:'Espada longa', damage:'1d8 cortante', props:'Versátil (1d10)', ability:'str'},
+  'Patrulheiro':{weapon:'Arco longo', damage:'1d8 perfurante', props:'Munição, duas mãos', ability:'dex'},
+  'Artífice':{weapon:'Besta leve', damage:'1d8 perfurante', props:'Munição, recarga', ability:'dex'},
+  'Caçador de Sangue':{weapon:'Espada longa', damage:'1d8 cortante', props:'Versátil (1d10)', ability:'str'},
+  'Arauto Rúnico':{weapon:'Martelo de guerra', damage:'1d8 contundente', props:'Versátil (1d10)', ability:'str'},
+};
+const BALTHAZAR_SKILLS = {
+  'Bárbaro':['Atletismo','Sobrevivência'], 'Bardo':['Atuação','Persuasão'], 'Bruxo':['Enganação','Intimidação'],
+  'Clérigo':['Intuição','Religião'], 'Druida':['Lidar com Animais','Sobrevivência'], 'Feiticeiro':['Arcanismo','Persuasão'],
+  'Guerreiro':['Atletismo','Intimidação'], 'Ladino':['Furtividade','Prestidigitação'], 'Mago':['Arcanismo','História'],
+  'Monge':['Acrobacia','Intuição'], 'Paladino':['Atletismo','Persuasão'], 'Patrulheiro':['Furtividade','Sobrevivência'],
+  'Artífice':['Arcanismo','Investigação'], 'Caçador de Sangue':['Investigação','Sobrevivência'], 'Arauto Rúnico':['Arcanismo','Atletismo'],
+};
+let balthazarFocus = 'balanced';
+
+function balthazarClassPriority(className){
+  const primary = ((CLASSES[className] || {}).primary || '').toLocaleLowerCase('pt-BR');
+  const keys = ABILITIES.filter(a => primary.includes(a.label.toLocaleLowerCase('pt-BR'))).map(a => a.key);
+  const fallback = ['str','dex','con','int','wis','cha'];
+  return [...keys, ...fallback.filter(key => !keys.includes(key))];
+}
+
+function balthazarPriority(className){
+  const preference = BALTHAZAR_FOCUS[balthazarFocus];
+  if (!preference) return balthazarClassPriority(className);
+  const classOrder = balthazarClassPriority(className);
+  return [...preference, ...classOrder.filter(key => !preference.includes(key))];
+}
+
+function balthazarBaseScores(className){
+  const scores = {};
+  balthazarPriority(className).forEach((key, idx) => { scores[key] = [15,14,13,12,10,8][idx]; });
+  return scores;
+}
+
+function balthazarLanguage(race){
+  const extra = {Elfo:'Élfico', 'Anão':'Anão', Halfling:'Halfling', Draconato:'Dracônico', Gnomo:'Gnômico', Tiefling:'Infernal', Aasimar:'Celestial', Firbolg:'Gigante', Goliath:'Gigante', Orc:'Orc', Tabaxi:'Um idioma à escolha'};
+  return extra[race] ? `Comum, ${extra[race]}` : 'Comum e um idioma à escolha';
+}
+
+function balthazarArmorClass(className, scores){
+  const dex = mod(scores.dex), con = mod(scores.con), wis = mod(scores.wis);
+  if (className === 'Bárbaro') return 10 + dex + con;
+  if (className === 'Monge') return 10 + dex + wis;
+  if (['Guerreiro','Paladino','Caçador de Sangue','Arauto Rúnico'].includes(className)) return 16;
+  if (['Bardo','Clérigo','Druida','Patrulheiro'].includes(className)) return 13 + Math.min(2, dex);
+  return 10 + dex;
+}
+
+function balthazarSetStatus(text){ el('balthazarStatus').textContent = text; }
+
+function updateBalthazarProposal(){
+  const name = el('balthazarName').value.trim() || 'seu personagem';
+  const race = el('balthazarRace').value;
+  const className = el('balthazarClass').value;
+  const level = Math.max(1, Math.min(20, parseInt(el('balthazarLevel').value) || 1));
+  const concept = el('balthazarConcept').value.trim();
+  const scores = balthazarBaseScores(className);
+  const top = balthazarPriority(className).slice(0, 2).map(key => ABBR_LABEL[key]).join(' e ');
+  const calling = (CLASSES[className] || {}).caster;
+  const magicNote = calling && calling !== 'none' ? ' A classe também ganha os campos de conjuração calculados pela ficha.' : '';
+  const conceptNote = concept ? ` A lenda começa assim: “${concept}”` : ' Acrescente uma ideia para dar a Balthazar um ponto de partida narrativo.';
+  el('balthazarAdvice').textContent = `${name} será um(a) ${race} ${className} de nível ${level}. A proposta privilegia ${top}; os demais atributos recebem uma distribuição equilibrada.${magicNote}${conceptNote}`;
+  el('balthazarStats').innerHTML = ABILITIES.map(a => `<span class="balthazar-stat">${a.abbr} ${scores[a.key]}</span>`).join('');
+}
+
+function switchBalthazarTab(tab){
+  document.querySelectorAll('.balthazar-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.balthazar-panel').forEach(p => p.classList.toggle('active', p.id === 'balthazarPanel' + tab));
+}
+
+function openBalthazar(tab){
+  el('balthazarName').value = el('charName').value;
+  el('balthazarLevel').value = el('level').value || 1;
+  el('balthazarRace').value = el('race').value || 'Humano';
+  el('balthazarClass').value = el('class').value || 'Guerreiro';
+  balthazarSetStatus('A proposta atualiza os campos essenciais; suas anotações continuam intactas.');
+  updateBalthazarProposal();
+  switchBalthazarTab(tab || 'Create');
+  el('balthazarModal').classList.add('show');
+  el('balthazarModal').setAttribute('aria-hidden', 'false');
+  setTimeout(() => el('balthazarName').focus(), 0);
+}
+
+function closeBalthazar(){
+  el('balthazarModal').classList.remove('show');
+  el('balthazarModal').setAttribute('aria-hidden', 'true');
+  el('btnBalthazar').focus();
+}
+
+function balthazarApply(){
+  const name = el('balthazarName').value.trim();
+  if (!name){ balthazarSetStatus('Dê um nome ao personagem antes de aplicar a proposta.'); el('balthazarName').focus(); return; }
+  const race = el('balthazarRace').value;
+  const className = el('balthazarClass').value;
+  const level = Math.max(1, Math.min(20, parseInt(el('balthazarLevel').value) || 1));
+  const concept = el('balthazarConcept').value.trim();
+  const baseScores = balthazarBaseScores(className);
+
+  el('charName').value = name;
+  el('race').value = race;
+  el('class').value = className;
+  el('level').value = level;
+  el('background').value = BALTHAZAR_BACKGROUNDS[className] || 'Aventureiro';
+  if (concept) el('personality').value = concept;
+  document.querySelectorAll('.ability').forEach(box => { box.querySelector('.score').value = baseScores[box.dataset.key] || 10; });
+
+  // A raça pode abrir seletores de bônus variáveis; prioriza os atributos escolhidos por Balthazar.
+  lastVariableBonusRace = undefined;
+  recalc();
+  const priority = balthazarPriority(className);
+  const usedBonus = new Set();
+  document.querySelectorAll('#variableBonusSelects select').forEach(select => {
+    const pick = priority.find(key => !usedBonus.has(key) && [...select.options].some(option => option.value === key)) || select.options[0].value;
+    select.value = pick;
+    usedBonus.add(pick);
+  });
+  recalc();
+
+  const scores = currentAbilityScores();
+  const hitDie = parseInt(String((CLASSES[className] || {}).hitDie || 'd8').replace('d',''), 10) || 8;
+  const conMod = mod(scores.con);
+  const hp = Math.max(level, hitDie + conMod + Math.max(0, level - 1) * (Math.floor(hitDie / 2) + 1 + conMod));
+  el('hpMax').value = hp;
+  el('hpCurrent').value = hp;
+  el('hpTemp').value = 0;
+  el('ac').value = Math.max(10, balthazarArmorClass(className, scores));
+
+  document.querySelectorAll('#skillsTable tr').forEach(tr => {
+    const wanted = (BALTHAZAR_SKILLS[className] || []).includes(tr.dataset.skill);
+    tr.querySelector('.skill-prof').checked = wanted;
+    tr.querySelector('.skill-exp').checked = false;
+  });
+  if (!el('profLanguages').value.trim()) el('profLanguages').value = balthazarLanguage(race);
+  if (!el('profWeapons').value.trim()) el('profWeapons').value = 'Defina as armas e armaduras conforme o equipamento inicial da sua classe.';
+  if (!el('attacksBody').children.length){
+    const kit = BALTHAZAR_KITS[className];
+    if (kit){
+      const bonus = profBonusFor(level) + mod(scores[kit.ability]);
+      const damageBonus = mod(scores[kit.ability]);
+      addAttackRow({name:kit.weapon, bonus:fmt(bonus), damage:`${kit.damage}${damageBonus ? ' ' + fmt(damageBonus) : ''}`, props:kit.props});
+    }
+  }
+  recalc();
+  closeBalthazar();
+  flashMsg('Balthazar preparou a ficha de ' + name + '.');
+}
+
+function initBalthazar(){
+  const raceOptions = Object.keys(RACES).map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
+  const classOptions = Object.keys(CLASSES).map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+  el('balthazarRace').innerHTML = raceOptions;
+  el('balthazarClass').innerHTML = classOptions;
+  el('btnBalthazar').addEventListener('click', () => openBalthazar('Create'));
+  el('btnCloseBalthazar').addEventListener('click', closeBalthazar);
+  el('btnBalthazarApply').addEventListener('click', balthazarApply);
+  el('btnBalthazarReroll').addEventListener('click', () => { updateBalthazarProposal(); balthazarSetStatus('Balthazar atualizou a proposta.'); });
+  ['balthazarName','balthazarLevel','balthazarRace','balthazarClass','balthazarConcept'].forEach(id => el(id).addEventListener('input', updateBalthazarProposal));
+  el('balthazarFocuses').addEventListener('click', e => {
+    const button = e.target.closest('[data-focus]');
+    if (!button) return;
+    balthazarFocus = button.dataset.focus;
+    document.querySelectorAll('.balthazar-focus').forEach(item => item.classList.toggle('active', item === button));
+    updateBalthazarProposal();
+  });
+  el('balthazarModal').addEventListener('click', e => { if (e.target === el('balthazarModal')) closeBalthazar(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && el('balthazarModal').classList.contains('show')) closeBalthazar(); });
+  el('balthazarTabs').addEventListener('click', e => {
+    const btn = e.target.closest('[data-tab]');
+    if (!btn) return;
+    switchBalthazarTab(btn.dataset.tab);
+  });
+}
+
+initBalthazar();
+
+/* =========================================================
+   Mapa de Combate — cenários, tokens e grade
+   ========================================================= */
+const MAPA_PREFIX = 'grimorio-mapa:';
+function defaultMapState(){
+  return { mapImage: '', gridShow: true, gridSize: 5, gridSnap: false, tokens: [] };
+}
+let mapState = defaultMapState();
+let mapaSelectedTokenId = null;
+let mapaDraggingId = null;
+let pendingTokenImage = '';
+
+function mapaFlash(text){
+  const m = el('mapaMsg'); m.textContent = text;
+  setTimeout(()=>{ if (m.textContent===text) m.textContent=''; }, 3500);
+}
+
+function resizeImageDataUrl(file, maxDim, quality, cb){
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    const img = new Image();
+    img.onload = ()=>{
+      let w = img.width, h = img.height;
+      if (w > maxDim || h > maxDim){
+        if (w >= h){ h = Math.round(h * maxDim / w); w = maxDim; }
+        else { w = Math.round(w * maxDim / h); h = maxDim; }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      cb(canvas.toDataURL('image/jpeg', quality));
+    };
+    img.onerror = ()=> mapaFlash('Não foi possível ler essa imagem.');
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function genTokenId(){ return 'tok_' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+function renderMapStage(){
+  const img = el('mapImageEl'), ph = el('mapPlaceholder');
+  if (mapState.mapImage){
+    img.src = mapState.mapImage; img.style.display = 'block'; ph.style.display = 'none';
+  } else {
+    img.removeAttribute('src'); img.style.display = 'none'; ph.style.display = 'block';
+  }
+  const grid = el('mapGridOverlay');
+  grid.classList.toggle('show', !!mapState.gridShow);
+  grid.style.backgroundImage =
+    'linear-gradient(to right, rgba(0,0,0,.28) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,.28) 1px, transparent 1px)';
+  grid.style.backgroundSize = mapState.gridSize + '% ' + mapState.gridSize + '%';
+  el('gridShow').checked = !!mapState.gridShow;
+  el('gridSnap').checked = !!mapState.gridSnap;
+  el('gridSize').value = mapState.gridSize;
+  el('gridSizeVal').textContent = mapState.gridSize;
+  renderMapTokens();
+}
+
+function updateTokenSelectionUI(){
+  document.querySelectorAll('.map-token').forEach(d => d.classList.toggle('selected', d.dataset.id===mapaSelectedTokenId));
+  document.querySelectorAll('.mapa-token-item').forEach(d => d.classList.toggle('selected', d.dataset.id===mapaSelectedTokenId));
+}
+
+function onTokenPointerDown(e){
+  const div = e.currentTarget;
+  const id = div.dataset.id;
+  mapaSelectedTokenId = id;
+  updateTokenSelectionUI();
+  try{ div.setPointerCapture(e.pointerId); }catch(err){}
+  mapaDraggingId = id;
+  const onMove = (ev)=>{
+    if (mapaDraggingId !== id) return;
+    const rect = el('mapStage').getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    let x = (ev.clientX - rect.left) / rect.width * 100;
+    let y = (ev.clientY - rect.top) / rect.height * 100;
+    x = Math.max(0, Math.min(100, x));
+    y = Math.max(0, Math.min(100, y));
+    if (mapState.gridSnap){
+      const step = mapState.gridSize;
+      x = Math.round(x/step)*step; y = Math.round(y/step)*step;
+    }
+    const t = mapState.tokens.find(tk=>tk.id===id);
+    if (t){ t.x = x; t.y = y; div.style.left = x+'%'; div.style.top = y+'%'; }
+  };
+  const onUp = ()=>{
+    mapaDraggingId = null;
+    div.removeEventListener('pointermove', onMove);
+    div.removeEventListener('pointerup', onUp);
+    div.removeEventListener('pointercancel', onUp);
+  };
+  div.addEventListener('pointermove', onMove);
+  div.addEventListener('pointerup', onUp);
+  div.addEventListener('pointercancel', onUp);
+}
+
+function renderMapTokens(){
+  const layer = el('mapTokensLayer');
+  layer.innerHTML = '';
+  mapState.tokens.forEach(t=>{
+    const div = document.createElement('div');
+    div.className = 'map-token' + (t.id===mapaSelectedTokenId ? ' selected' : '');
+    div.dataset.id = t.id;
+    div.style.width = t.size + 'px';
+    div.style.height = t.size + 'px';
+    div.style.left = t.x + '%';
+    div.style.top = t.y + '%';
+    if (t.img){ div.style.backgroundImage = `url(${t.img})`; }
+    else { div.style.backgroundColor = t.color || '#7d2222'; }
+    const nameEl = document.createElement('span');
+    nameEl.className = 'token-name';
+    nameEl.textContent = t.name || '';
+    div.appendChild(nameEl);
+    if (t.hpMax > 0){
+      const hpWrap = document.createElement('span');
+      hpWrap.className = 'token-hp';
+      const bar = document.createElement('i');
+      bar.style.width = Math.max(0, Math.min(100, (t.hp/t.hpMax)*100)) + '%';
+      hpWrap.appendChild(bar);
+      div.appendChild(hpWrap);
+    }
+    div.addEventListener('pointerdown', onTokenPointerDown);
+    layer.appendChild(div);
+  });
+  renderMapaTokenList();
+}
+
+function renderMapaTokenList(){
+  const list = el('mapaTokenList');
+  if (!mapState.tokens.length){ list.innerHTML = '<span class="mapa-empty">Nenhum token adicionado.</span>'; return; }
+  list.innerHTML = mapState.tokens.map(t => `
+    <div class="mapa-token-item${t.id===mapaSelectedTokenId?' selected':''}" data-id="${t.id}">
+      <span class="swatch" style="${t.img ? `background-image:url(${t.img})` : `background-color:${t.color||'#7d2222'}`}"></span>
+      <span class="tname">${escapeHtml(t.name||'Sem nome')}</span>
+      <input type="number" class="tok-hp" min="0" value="${t.hp}" title="PV atual">
+      <span style="font-size:10px;color:var(--ink-soft);">/</span>
+      <input type="number" class="tok-hpmax" min="0" value="${t.hpMax}" title="PV máximo">
+      <span class="tdel" title="Remover token">✕</span>
+    </div>`).join('');
+}
+
+el('mapaTokenList').addEventListener('click', e=>{
+  const row = e.target.closest('.mapa-token-item');
+  if (!row) return;
+  const id = row.dataset.id;
+  if (e.target.closest('.tdel')){
+    mapState.tokens = mapState.tokens.filter(t=>t.id!==id);
+    if (mapaSelectedTokenId===id) mapaSelectedTokenId = null;
+    renderMapTokens();
+    return;
+  }
+  mapaSelectedTokenId = id;
+  updateTokenSelectionUI();
+});
+el('mapaTokenList').addEventListener('change', e=>{
+  const row = e.target.closest('.mapa-token-item');
+  if (!row) return;
+  const t = mapState.tokens.find(tk=>tk.id===row.dataset.id);
+  if (!t) return;
+  if (e.target.matches('.tok-hp')) t.hp = Number(e.target.value)||0;
+  if (e.target.matches('.tok-hpmax')) t.hpMax = Number(e.target.value)||0;
+  renderMapTokens();
+});
+
+el('tokenImageInput').addEventListener('change', e=>{
+  const file = e.target.files[0]; if (!file) return;
+  openImageEditor(file, { shape:'circle', outputSize:200, onApply:(dataUrl)=>{
+    pendingTokenImage = dataUrl;
+    const prev = el('tokenImagePreview');
+    prev.src = dataUrl; prev.style.display = 'inline-block';
+  }});
+});
+
+function addToken(){
+  const name = el('tokenName').value.trim() || 'Token';
+  const size = Number(el('tokenSize').value) || 44;
+  const hpMax = Number(el('tokenHpMax').value) || 0;
+  const token = { id: genTokenId(), name, size, img: pendingTokenImage, color: el('tokenColor').value, hp: hpMax, hpMax, x: 50, y: 50 };
+  mapState.tokens.push(token);
+  mapaSelectedTokenId = token.id;
+  renderMapTokens();
+  el('tokenName').value = '';
+  pendingTokenImage = '';
+  el('tokenImageInput').value = '';
+  const prev = el('tokenImagePreview'); prev.style.display = 'none'; prev.src = '';
+  mapaFlash('Token adicionado — arraste-o pelo mapa para posicionar.');
+}
+
+el('mapImageInput').addEventListener('change', e=>{
+  const file = e.target.files[0]; if (!file) return;
+  resizeImageDataUrl(file, 1600, 0.85, (dataUrl)=>{ mapState.mapImage = dataUrl; renderMapStage(); });
+});
+el('btnMapaRemoveImage').addEventListener('click', ()=>{ mapState.mapImage=''; el('mapImageInput').value=''; renderMapStage(); });
+
+el('gridShow').addEventListener('change', e=>{ mapState.gridShow = e.target.checked; renderMapStage(); });
+el('gridSnap').addEventListener('change', e=>{ mapState.gridSnap = e.target.checked; });
+el('gridSize').addEventListener('input', e=>{ mapState.gridSize = Number(e.target.value); el('gridSizeVal').textContent = mapState.gridSize; renderMapStage(); });
+el('tokenSize').addEventListener('input', e=>{ el('tokenSizeVal').textContent = e.target.value; });
+el('btnAddToken').addEventListener('click', addToken);
+
+function refreshMapaList(){
+  try{
+    const keys = Object.keys(localStorage).filter(k=>k.startsWith(MAPA_PREFIX));
+    el('mapSavedList').innerHTML = '<option value="">— Cenários salvos —</option>' +
+      keys.map(k=>{ const name = k.replace(MAPA_PREFIX,''); return `<option value="${k}">${escapeHtml(name)}</option>`; }).join('');
+  }catch(e){ console.error('Erro ao listar cenários', e); }
+}
+
+function saveScenario(){
+  const name = el('mapSceneName').value.trim();
+  if (!name){ mapaFlash('Dê um nome ao cenário antes de salvar.'); return; }
+  try{
+    localStorage.setItem(MAPA_PREFIX+name, JSON.stringify(mapState));
+    mapaFlash('Cenário salvo: ' + name);
+    refreshMapaList();
+  }catch(e){ console.error(e); mapaFlash('Não foi possível salvar (armazenamento cheio — tente imagens menores).'); }
+}
+
+function loadScenario(){
+  const key = el('mapSavedList').value;
+  if (!key){ mapaFlash('Escolha um cenário salvo na lista.'); return; }
+  try{
+    const raw = localStorage.getItem(key);
+    if (!raw){ mapaFlash('Não encontrei esse cenário.'); return; }
+    mapState = Object.assign(defaultMapState(), JSON.parse(raw));
+    el('mapSceneName').value = key.replace(MAPA_PREFIX,'');
+    mapaSelectedTokenId = null;
+    renderMapStage();
+    mapaFlash('Cenário carregado.');
+  }catch(e){ console.error(e); mapaFlash('Erro ao carregar esse cenário.'); }
+}
+
+function deleteScenario(){
+  const key = el('mapSavedList').value;
+  if (!key){ mapaFlash('Escolha um cenário salvo na lista.'); return; }
+  if (!confirm('Excluir este cenário salvo? Essa ação não pode ser desfeita.')) return;
+  localStorage.removeItem(key);
+  refreshMapaList();
+  mapaFlash('Cenário excluído.');
+}
+
+function newScenario(){
+  if (mapState.tokens.length || mapState.mapImage){
+    if (!confirm('Limpar o mapa atual e começar um novo cenário? (o que não foi salvo será perdido)')) return;
+  }
+  mapState = defaultMapState();
+  mapaSelectedTokenId = null;
+  el('mapSceneName').value = '';
+  el('mapImageInput').value = '';
+  renderMapStage();
+}
+
+function openMapa(){
+  el('mapaModal').classList.add('show');
+  el('mapaModal').setAttribute('aria-hidden','false');
+  renderMapStage();
+}
+function closeMapa(){
+  el('mapaModal').classList.remove('show');
+  el('mapaModal').setAttribute('aria-hidden','true');
+}
+
+function initMapa(){
+  refreshMapaList();
+  el('fabMapa').addEventListener('click', openMapa);
+  el('btnCloseMapa').addEventListener('click', closeMapa);
+  el('mapaModal').addEventListener('click', e=>{ if (e.target===el('mapaModal')) closeMapa(); });
+  document.addEventListener('keydown', e=>{ if (e.key==='Escape' && el('mapaModal').classList.contains('show')) closeMapa(); });
+  el('btnMapaSave').addEventListener('click', saveScenario);
+  el('btnMapaLoad').addEventListener('click', loadScenario);
+  el('btnMapaNew').addEventListener('click', newScenario);
+  el('btnMapaDelete').addEventListener('click', deleteScenario);
+  renderMapStage();
+}
+initMapa();
+</script>
+</body>
+</html>
